@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hộp Quà Bí Mật — Bé Vui Học Chữ O, Ô, Ơ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Font chữ tròn trịa, rõ nét chuẩn chữ mầm non & tiểu học */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #ffedd5 0%, #fef08a 35%, #bae6fd 75%, #fbcfe8 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Bóng bay trang trí nền 3D nhẹ nhàng */
+        .bg-bubble {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.9); }
+            100% { transform: translateY(-20vh) scale(1.1); }
+        }
+
+        /* Thẻ nổi khối Claymorphism 3D */
+        .clay-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            border: 4px solid #ffffff;
+            box-shadow:
+                0 18px 36px rgba(234, 88, 12, 0.14),
+                0 8px 20px rgba(2, 132, 199, 0.12),
+                inset 0 -8px 16px rgba(254, 240, 138, 0.45),
+                inset 0 6px 12px rgba(255, 255, 255, 0.95);
+        }
+
+        .clay-panel {
+            background: #fffbeb;
+            border-radius: 24px;
+            border: 3px solid #fde68a;
+            box-shadow:
+                inset 0 4px 10px rgba(245, 158, 11, 0.1),
+                0 6px 14px rgba(245, 158, 11, 0.08);
+        }
+
+        /* Nút bấm 3D nảy sinh động */
+        .btn-3d {
+            position: relative;
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: translateY(0);
+            cursor: pointer;
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(5px);
+        }
+        .btn-green {
+            background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+            color: white;
+            border: 3px solid #bbf7d0;
+            box-shadow: 0 8px 0 #15803d, 0 14px 24px rgba(21, 128, 61, 0.32);
+        }
+        .btn-green:active:not(:disabled) { box-shadow: 0 2px 0 #15803d; }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            color: white;
+            border: 3px solid #bae6fd;
+            box-shadow: 0 7px 0 #0369a1, 0 12px 20px rgba(3, 105, 161, 0.3);
+        }
+        .btn-blue:active:not(:disabled) { box-shadow: 0 2px 0 #0369a1; }
+
+        .btn-pink {
+            background: linear-gradient(180deg, #f472b6 0%, #db2777 100%);
+            color: white;
+            border: 3px solid #fbcfe8;
+            box-shadow: 0 7px 0 #9d174d, 0 12px 20px rgba(157, 23, 77, 0.3);
+        }
+        .btn-pink:active:not(:disabled) { box-shadow: 0 2px 0 #9d174d; }
+
+        .btn-yellow {
+            background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+            color: #713f12;
+            border: 3px solid #fef9c3;
+            box-shadow: 0 6px 0 #a16207, 0 10px 18px rgba(161, 98, 7, 0.25);
+        }
+        .btn-yellow:active:not(:disabled) { box-shadow: 0 2px 0 #a16207; }
+
+        .btn-orange {
+            background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+            color: white;
+            border: 3px solid #fed7aa;
+            box-shadow: 0 6px 0 #c2410c, 0 10px 18px rgba(194, 65, 12, 0.25);
+        }
+        .btn-orange:active:not(:disabled) { box-shadow: 0 2px 0 #c2410c; }
+
+        .btn-gray {
+            background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
+            color: #334155;
+            border: 3px solid #ffffff;
+            box-shadow: 0 6px 0 #94a3b8;
+        }
+        .btn-gray:active:not(:disabled) { box-shadow: 0 2px 0 #94a3b8; }
+
+        /* Hộp quà bí mật 3D với ruy băng & hiệu ứng rung lắc mời gọi */
+        .gift-box-card {
+            position: relative;
+            border-radius: 26px;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        .gift-box-card:hover {
+            transform: translateY(-6px) scale(1.04);
+        }
+        .gift-box-card.unopened {
+            animation: giftWiggle 3.2s ease-in-out infinite;
+        }
+        .gift-box-card:nth-child(2n).unopened { animation-delay: 0.5s; }
+        .gift-box-card:nth-child(3n).unopened { animation-delay: 1.1s; }
+        .gift-box-card:nth-child(4n).unopened { animation-delay: 1.7s; }
+
+        @keyframes giftWiggle {
+            0%, 82%, 100% { transform: rotate(0deg) scale(1); }
+            86% { transform: rotate(-3deg) scale(1.03); }
+            90% { transform: rotate(3deg) scale(1.03); }
+            94% { transform: rotate(-2deg) scale(1.02); }
+            98% { transform: rotate(2deg) scale(1.02); }
+        }
+
+        .ribbon-v {
+            position: absolute;
+            top: 0; bottom: 0; left: 50%;
+            width: 14px;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.45);
+            pointer-events: none;
+        }
+        .ribbon-h {
+            position: absolute;
+            left: 0; right: 0; top: 46%;
+            height: 14px;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.45);
+            pointer-events: none;
+        }
+
+        /* Hoạt ảnh nhân vật Đô Rê Mon */
+        @keyframes doraFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(1.5deg); }
+        }
+        @keyframes doraJump {
+            0%, 100% { transform: translateY(0) scale(1); }
+            35% { transform: translateY(-20px) scale(1.08); }
+            65% { transform: translateY(-6px) scale(0.96); }
+        }
+        .dora-idle { animation: doraFloat 3s ease-in-out infinite; }
+        .dora-happy { animation: doraJump 0.6s ease-in-out 2; }
+
+        @keyframes mouthTalk {
+            0%, 100% { transform: scaleY(0.65); }
+            50% { transform: scaleY(1.25); }
+        }
+        .dora-mouth-talking {
+            transform-origin: 50px 66px;
+            animation: mouthTalk 0.24s ease-in-out infinite;
+        }
+
+        @keyframes pulseWave {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.22); }
+        }
+        .speaking-pulse { animation: pulseWave 0.75s ease-in-out infinite; }
+
+        @keyframes popScale {
+            0% { transform: scale(0.85); opacity: 0; }
+            60% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pop-in { animation: popScale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+        /* Bong bóng bay cho Hộp 5 */
+        @keyframes balloonBob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .balloon-item {
+            animation: balloonBob 2.4s ease-in-out infinite;
+        }
+        .balloon-item:nth-child(even) { animation-delay: 0.7s; }
+
+        /* Thẻ phát sáng cho Hộp 7 */
+        @keyframes cardGlow {
+            0%, 100% { box-shadow: 0 0 0 4px #fde047, 0 10px 24px rgba(234, 179, 8, 0.55); transform: scale(1.03); }
+            50% { box-shadow: 0 0 0 7px #facc15, 0 14px 32px rgba(234, 179, 8, 0.85); transform: scale(1.06); }
+        }
+        .card-spotlight {
+            animation: cardGlow 1.1s ease-in-out infinite;
+            background: linear-gradient(180deg, #fef9c3 0%, #fde047 100%) !important;
+            border-color: #eab308 !important;
+        }
+
+        /* Canvas pháo hoa / pháo giấy toàn màn hình */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        /* Bảng tập tô cảm ứng Hộp 10 */
+        #tracing-canvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-2.5 sm:p-4 md:p-5">
+
+    <!-- Bóng trang trí nền -->
+    <div class="bg-bubble w-24 h-24 bg-pink-300 left-[6%]" style="animation-duration: 18s;"></div>
+    <div class="bg-bubble w-16 h-16 bg-sky-300 left-[25%]" style="animation-duration: 24s; animation-delay: 3s;"></div>
+    <div class="bg-bubble w-28 h-28 bg-amber-300 right-[12%]" style="animation-duration: 21s; animation-delay: 6s;"></div>
+    <div class="bg-bubble w-20 h-20 bg-emerald-300 right-[32%]" style="animation-duration: 26s; animation-delay: 2s;"></div>
+
+    <!-- Canvas pháo hoa & pháo giấy -->
+    <canvas id="confetti-canvas" class="hidden"></canvas>
+
+    <!-- Nút điều khiển âm thanh & giọng đọc nổi trên màn hình chào -->
+    <div id="floating-top-bar" class="fixed top-3 right-3 z-40 flex items-center gap-2">
+        <button onclick="openVoiceSettings()" class="btn-3d btn-pink px-3.5 py-2 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5" title="Cài đặt & Nghe thử Giọng bạn Tuyết Mai">
+            <span class="text-base sm:text-lg">👧🎙️</span>
+            <span class="hidden sm:inline">Giọng bạn Tuyết Mai</span>
+        </button>
+        <button onclick="toggleSound()" class="btn-3d btn-yellow px-3.5 py-2 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5" title="Bật / Tắt âm thanh">
+            <span id="global-sound-icon" class="text-lg">🔊</span>
+            <span class="hidden sm:inline">Âm thanh</span>
+        </button>
+    </div>
+
+    <!-- ==================== MÀN HÌNH 1: CHÀO MỪNG ==================== -->
+    <main id="screen-welcome" class="relative z-10 w-full max-w-4xl clay-card p-5 sm:p-8 md:p-9 text-center my-auto">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-amber-100 border-2 border-amber-300 text-amber-900 px-4 py-1.5 rounded-full font-extrabold text-xs sm:text-sm mb-3 shadow-sm">
+            <span>📚 LÀM QUEN CHỮ CÁI (5 – 6 TUỔI)</span>
+            <span>•</span>
+            <span>BÀI 16: O o – Ô ô – Ơ ơ</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 drop-shadow-sm leading-tight">
+            🎁 HỘP QUÀ BÍ MẬT 🎁
+        </h1>
+        <div class="mt-2 inline-block bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 text-white font-black text-base sm:text-2xl px-6 py-2 rounded-2xl shadow-md border-2 border-white">
+            BÉ VUI HỌC CHỮ O, Ô, Ơ
+        </div>
+
+        <!-- 3 Thẻ chữ cái O - Ô - Ơ nổi bật có đọc vè vui khi chạm -->
+        <div class="mt-5 flex items-center justify-center gap-3 sm:gap-5">
+            <button type="button" onclick="speakLetterRhyme('O')" class="btn-3d w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-b from-rose-400 to-red-500 border-4 border-white shadow-lg flex flex-col items-center justify-center text-white" title="Chạm để nghe đọc chữ O">
+                <span class="text-3xl sm:text-4xl font-black leading-none">O o</span>
+                <span class="text-[11px] font-bold mt-1 bg-white/25 px-2 rounded-full">Tròn xoe</span>
+            </button>
+            <button type="button" onclick="speakLetterRhyme('Ô')" class="btn-3d w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-b from-sky-400 to-blue-600 border-4 border-white shadow-lg flex flex-col items-center justify-center text-white" title="Chạm để nghe đọc chữ Ô">
+                <span class="text-3xl sm:text-4xl font-black leading-none">Ô ô</span>
+                <span class="text-[11px] font-bold mt-1 bg-white/25 px-2 rounded-full">Đội mũ</span>
+            </button>
+            <button type="button" onclick="speakLetterRhyme('Ơ')" class="btn-3d w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-b from-emerald-400 to-green-600 border-4 border-white shadow-lg flex flex-col items-center justify-center text-white" title="Chạm để nghe đọc chữ Ơ">
+                <span class="text-3xl sm:text-4xl font-black leading-none">Ơ ơ</span>
+                <span class="text-[11px] font-bold mt-1 bg-white/25 px-2 rounded-full">Thêm râu</span>
+            </button>
+        </div>
+
+        <!-- Khu vực Đô Rê Mon + Nhập tên bé -->
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-5 flex flex-col items-center">
+                <div id="welcome-dora-box" class="dora-idle w-40 h-40 sm:w-48 sm:h-48"></div>
+                <div class="mt-2 bg-sky-50 border-2 border-sky-300 rounded-2xl px-4 py-2 text-sky-900 font-extrabold text-xs sm:text-sm relative shadow-sm">
+                    <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-sky-50 border-t-2 border-l-2 border-sky-300 rotate-45"></div>
+                    "Chào bé! Tớ là <strong>Đô Rê Mon</strong> cùng <strong>bạn Tuyết Mai</strong> mang đến <strong>10 Hộp Quà Bí Mật</strong> kỳ thú đây!"
+                </div>
+            </div>
+
+            <div class="md:col-span-7 flex flex-col gap-3.5 text-left">
+                <div class="clay-panel p-4">
+                    <label for="child-name-input" class="block text-amber-950 font-black text-base sm:text-lg mb-1.5">
+                        ✏️ Nhập tên của bé để bắt đầu nào:
+                    </label>
+                    <input id="child-name-input" type="text" maxlength="25" placeholder="Ví dụ: Bảo An, Minh Khôi, Gia Hân..."
+                        class="w-full px-4 py-3 rounded-2xl border-3 border-amber-300 focus:border-orange-500 focus:outline-none text-lg sm:text-xl font-extrabold text-slate-800 bg-white shadow-inner" />
+                </div>
+
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 text-sky-950 text-xs sm:text-sm font-bold leading-relaxed">
+                    <p class="font-black text-blue-700 mb-1">🌟 Cách chơi Hộp Quà Bí Mật:</p>
+                    <ul class="space-y-1 list-disc list-inside">
+                        <li>Có <strong>10 hộp quà rực rỡ</strong> (từ số 1 đến số 10), mỗi hộp giấu một trò chơi chữ cái <strong>O, Ô, Ơ</strong> khác nhau.</li>
+                        <li>Chạm vào từng hộp quà, lắng nghe <strong>bạn Tuyết Mai</strong> đọc hướng dẫn giọng nữ miền Bắc chuẩn và hoàn thành thử thách để nhận <strong>10 điểm + 1 ngôi sao</strong>!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <button onclick="enterGiftHub()" class="btn-3d btn-green w-full sm:w-auto px-9 py-4 rounded-3xl font-black text-xl sm:text-2xl tracking-wide flex items-center justify-center gap-2.5">
+                <span>🎁</span>
+                <span>BẮT ĐẦU CHƠI</span>
+            </button>
+            <button onclick="speakWelcomeGreeting()" class="btn-3d btn-blue w-full sm:w-auto px-6 py-4 rounded-3xl font-extrabold text-base sm:text-lg flex items-center justify-center gap-2">
+                <span>🔊</span>
+                <span>Nghe bạn Tuyết Mai chào</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== MÀN HÌNH 2: SẢNH 10 HỘP QUÀ BÍ MẬT ==================== -->
+    <section id="screen-hub" class="hidden relative z-10 w-full max-w-6xl flex flex-col gap-4 my-auto">
+        <!-- Thanh trạng thái trên cùng -->
+        <header class="clay-card px-4 py-3 sm:px-6 sm:py-3.5 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5">
+                <button onclick="goBackWelcome()" class="btn-3d btn-gray px-3 py-1.5 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center gap-1" title="Đổi tên bé">
+                    <span>🏠</span>
+                    <span class="hidden sm:inline">Đổi tên</span>
+                </button>
+                <div class="bg-pink-100 border-2 border-pink-300 px-3.5 py-1.5 rounded-2xl flex items-center gap-1.5">
+                    <span class="text-lg">🧒</span>
+                    <span id="hub-child-name" class="font-black text-pink-900 text-sm sm:text-base">Bé Yêu</span>
+                </div>
+                <div class="bg-sky-100 border-2 border-sky-300 px-3.5 py-1.5 rounded-2xl font-black text-sky-900 text-sm sm:text-base">
+                    Đã mở: <span id="hub-opened-count">0</span>/10 hộp
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div class="bg-amber-100 border-2 border-amber-300 px-3 py-1.5 rounded-2xl flex items-center gap-1 font-black text-amber-900 text-sm sm:text-base">
+                    <span>⭐</span>
+                    <span id="hub-stars">0</span>
+                </div>
+                <div class="bg-emerald-100 border-2 border-emerald-300 px-3 py-1.5 rounded-2xl flex items-center gap-1 font-black text-emerald-900 text-sm sm:text-base">
+                    <span>🏆</span>
+                    <span id="hub-score">0</span> điểm
+                </div>
+                <button onclick="openVoiceSettings()" class="btn-3d btn-pink px-3 py-1.5 rounded-2xl font-extrabold text-sm" title="Cài đặt Giọng bạn Tuyết Mai">
+                    👧🎙️
+                </button>
+                <button onclick="toggleSound()" class="btn-3d btn-yellow px-3 py-1.5 rounded-2xl font-extrabold text-sm" title="Bật / Tắt âm thanh">
+                    <span id="hub-sound-icon">🔊</span>
+                </button>
+            </div>
+
+            <!-- Thanh tiến trình mở hộp quà -->
+            <div class="w-full mt-1">
+                <div class="relative w-full h-4 bg-amber-100 rounded-full border-2 border-amber-300 p-0.5 flex items-center">
+                    <div id="hub-progress-fill" class="h-full bg-gradient-to-r from-rose-400 via-amber-400 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Lời dẫn của Đô Rê Mon ở sảnh hộp quà -->
+        <div class="clay-card p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-3 sm:gap-5">
+            <div id="hub-dora-box" class="dora-idle w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 cursor-pointer" onclick="speakHubPrompt()" title="Bấm vào Đô Rê Mon để nghe hướng dẫn"></div>
+            <div class="flex-1 text-center sm:text-left">
+                <div class="inline-flex items-center gap-1.5 bg-pink-100 border border-pink-300 text-pink-800 text-xs font-extrabold px-3 py-0.5 rounded-full mb-1">
+                    👧 Giọng bạn Tuyết Mai (Nữ miền Bắc chuẩn)
+                </div>
+                <h2 id="hub-guide-text" class="text-lg sm:text-2xl font-black text-slate-800">
+                    Bé hãy chạm vào một Hộp Quà Bí Mật bất kỳ từ 1 đến 10 để khám phá nhé!
+                </h2>
+            </div>
+            <button id="btn-view-summary" onclick="showFinalVictory()" class="hidden btn-3d btn-green px-5 py-3 rounded-2xl font-black text-sm sm:text-base flex items-center gap-2 whitespace-nowrap">
+                <span>🏅</span>
+                <span>NHẬN HUY HIỆU</span>
+            </button>
+        </div>
+
+        <!-- Lưới 10 Hộp Quà Bí Mật (5 cột x 2 hàng trên màn hình lớn, 2 cột trên điện thoại) -->
+        <div id="gift-boxes-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 sm:gap-5">
+            <!-- 10 hộp quà sẽ được render bằng JS -->
+        </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 3: KHÔNG GIAN MINI-GAME TRONG TỪNG HỘP QUÀ ==================== -->
+    <section id="screen-minigame" class="hidden relative z-10 w-full max-w-4xl flex flex-col gap-3 sm:gap-4 my-auto">
+        <!-- Thanh điều hướng mini-game -->
+        <header class="clay-card px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+            <button onclick="exitMiniGameToHub()" class="btn-3d btn-orange px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5">
+                <span>⬅️</span>
+                <span>Quay lại 10 Hộp Quà</span>
+            </button>
+
+            <div class="flex items-center gap-2">
+                <span id="mg-box-badge" class="bg-purple-600 text-white font-black text-xs sm:text-sm px-3.5 py-1.5 rounded-full shadow">
+                    🎁 Hộp Quà Số 1
+                </span>
+                <span class="bg-amber-100 border-2 border-amber-300 px-3 py-1 rounded-2xl font-black text-amber-900 text-xs sm:text-sm">
+                    ⭐ <span id="mg-stars">0</span> | 🏆 <span id="mg-score">0</span>đ
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="repeatMiniGameSpeech()" class="btn-3d btn-blue px-3.5 py-2 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center gap-1">
+                    <span id="mg-speaker-icon">🔊</span>
+                    <span>Nghe lại</span>
+                </button>
+                <button onclick="openVoiceSettings()" class="btn-3d btn-pink px-3 py-2 rounded-2xl font-extrabold text-sm" title="Cài đặt giọng đọc">
+                    👧🎙️
+                </button>
+                <button onclick="toggleSound()" class="btn-3d btn-yellow px-3 py-2 rounded-2xl font-extrabold text-sm">
+                    <span id="mg-sound-icon">🔊</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Khung chính của Mini-game -->
+        <div class="clay-card p-4 sm:p-6 md:p-7 flex flex-col gap-4">
+            <!-- Đô Rê Mon + Đề bài -->
+            <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 bg-sky-50 border-3 border-sky-200 rounded-3xl p-3.5 sm:p-4">
+                <div id="mg-dora-box" class="dora-idle w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 cursor-pointer" onclick="repeatMiniGameSpeech()" title="Bấm vào Đô Rê Mon để nghe lại"></div>
+                <div class="flex-1 text-center sm:text-left">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+                        <span id="mg-title-tag" class="bg-blue-600 text-white text-xs font-extrabold px-3 py-0.5 rounded-full">
+                            Nhận diện chữ O - Ô - Ơ
+                        </span>
+                        <span class="bg-pink-100 border border-pink-300 text-pink-800 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+                            👧 Giọng bạn Tuyết Mai
+                        </span>
+                    </div>
+                    <h2 id="mg-instruction" class="text-lg sm:text-2xl font-black text-slate-800 leading-snug">
+                        Đang mở hộp quà...
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Khu vực tương tác động của từng trò chơi (1..10) -->
+            <div id="mg-stage" class="clay-panel p-4 sm:p-6 min-h-[260px] flex flex-col items-center justify-center">
+                <!-- Nội dung mini-game render ở đây -->
+            </div>
+
+            <!-- Thanh phản hồi kết quả trong mini-game -->
+            <div id="mg-feedback" class="hidden rounded-2xl p-3.5 text-center font-extrabold text-base sm:text-lg border-3"></div>
+        </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 4: TỔNG KẾT VINH DANH 10 HỘP QUÀ ==================== -->
+    <section id="screen-victory" class="hidden relative z-10 w-full max-w-3xl clay-card p-6 sm:p-9 text-center my-auto">
+        <div class="inline-flex flex-col items-center justify-center mb-3">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-yellow-300 via-amber-400 to-orange-500 border-4 border-white shadow-xl flex items-center justify-center text-6xl sm:text-7xl animate-bounce">
+                👑
+            </div>
+            <span class="mt-2 bg-gradient-to-r from-rose-500 to-orange-500 text-white font-black text-xs sm:text-base px-5 py-1.5 rounded-full border-2 border-white shadow">
+                🏅 SIÊU SAO CHỮ CÁI O – Ô – Ơ
+            </span>
+        </div>
+
+        <h2 id="vic-title" class="text-2xl sm:text-4xl font-black text-sky-700 leading-tight">
+            Chúc mừng bé đã mở hết 10 Hộp Quà Bí Mật!
+        </h2>
+        <p id="vic-subtitle" class="mt-2 text-slate-600 font-bold text-base sm:text-lg">
+            Bé đã thuộc làu mặt chữ và cách đọc O, Ô, Ơ rồi!
+        </p>
+
+        <div class="mt-6 grid grid-cols-3 gap-3 sm:gap-5">
+            <div class="clay-panel p-4 flex flex-col items-center">
+                <span class="text-3xl sm:text-4xl mb-1">🏆</span>
+                <span class="text-xs sm:text-sm font-extrabold text-slate-500">TỔNG ĐIỂM</span>
+                <span id="vic-score" class="text-2xl sm:text-4xl font-black text-emerald-600 mt-1">100</span>
+            </div>
+            <div class="clay-panel p-4 flex flex-col items-center">
+                <span class="text-3xl sm:text-4xl mb-1">⭐</span>
+                <span class="text-xs sm:text-sm font-extrabold text-slate-500">NGÔI SAO</span>
+                <span id="vic-stars" class="text-2xl sm:text-4xl font-black text-amber-500 mt-1">10 ⭐</span>
+            </div>
+            <div class="clay-panel p-4 flex flex-col items-center">
+                <span class="text-3xl sm:text-4xl mb-1">🎁</span>
+                <span class="text-xs sm:text-sm font-extrabold text-slate-500">HỘP QUÀ</span>
+                <span id="vic-boxes" class="text-2xl sm:text-4xl font-black text-pink-600 mt-1">10 / 10</span>
+            </div>
+        </div>
+
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4 bg-sky-50 border-2 border-sky-200 rounded-3xl p-4">
+            <div id="vic-dora-box" class="dora-happy w-24 h-24 flex-shrink-0"></div>
+            <p id="vic-dora-msg" class="text-sky-900 font-extrabold text-base sm:text-lg text-center sm:text-left">
+                "Hoan hô! Bé giỏi quá đi thôi! Chúng mình cùng bấm Chơi Lại để khám phá lại 10 hộp quà nhé!"
+            </p>
+        </div>
+
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button onclick="resetAllGame()" class="btn-3d btn-green w-full sm:w-auto px-9 py-4 rounded-3xl font-black text-xl sm:text-2xl flex items-center justify-center gap-2.5">
+                <span>🔄</span>
+                <span>CHƠI LẠI</span>
+            </button>
+            <button onclick="backToHubFromVictory()" class="btn-3d btn-blue w-full sm:w-auto px-7 py-4 rounded-3xl font-extrabold text-base sm:text-lg flex items-center justify-center gap-2">
+                <span>🎁</span>
+                <span>XEM LẠI 10 HỘP QUÀ</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Modal Cài đặt & Nghe thử Giọng đọc bạn Tuyết Mai -->
+    <div id="modal-voice" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="clay-card max-w-lg w-full p-6 text-left">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl">👧🎙️</span>
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-black text-sky-800 leading-tight">Giọng đọc bạn Tuyết Mai</h3>
+                        <p class="text-xs font-extrabold text-pink-600">Nữ miền Bắc chuẩn • Tròn vành rõ chữ • Chống đọc nhầm tiếng Anh</p>
+                    </div>
+                </div>
+                <button onclick="closeVoiceSettings()" class="w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 font-black text-slate-700 flex items-center justify-center">✕</button>
+            </div>
+
+            <div id="voice-status-box" class="mb-4 p-3 rounded-2xl text-xs sm:text-sm font-bold border-2 bg-sky-50 border-sky-200 text-sky-900">
+                Đang kiểm tra bộ máy phát âm tiếng Việt...
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="voice-select" class="block text-sm font-extrabold text-slate-700 mb-1">
+                        🗣️ Nguồn giọng đọc Tiếng Việt (Ưu tiên nữ miền Bắc):
+                    </label>
+                    <select id="voice-select" onchange="onVoiceModeChange()" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-sky-300 bg-white font-bold text-slate-800 text-sm">
+                        <option value="auto">Tự động chọn Giọng bạn Tuyết Mai chuẩn nhất</option>
+                    </select>
+                </div>
+
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                    <div class="flex justify-between text-sm font-extrabold text-slate-700 mb-1">
+                        <span>🐢 Tốc độ đọc (Rõ từng âm tiết):</span>
+                        <span id="voice-rate-val" class="text-blue-600">0.85x</span>
+                    </div>
+                    <input id="voice-rate-range" type="range" min="0.72" max="1.05" step="0.01" value="0.85" oninput="onVoiceSliderInput()" class="w-full accent-blue-600 cursor-pointer">
+                </div>
+
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                    <div class="flex justify-between text-sm font-extrabold text-slate-700 mb-1">
+                        <span>🎵 Cao độ giọng (Trong trẻo):</span>
+                        <span id="voice-pitch-val" class="text-pink-600">1.12</span>
+                    </div>
+                    <input id="voice-pitch-range" type="range" min="0.98" max="1.30" step="0.02" value="1.12" oninput="onVoiceSliderInput()" class="w-full accent-pink-500 cursor-pointer">
+                </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between gap-3">
+                <button onclick="testTuyetMaiVoice()" class="btn-3d btn-blue flex-1 px-4 py-3 rounded-2xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2">
+                    <span>🔊</span>
+                    <span>Nghe thử giọng</span>
+                </button>
+                <button onclick="closeVoiceSettings()" class="btn-3d btn-green px-6 py-3 rounded-2xl font-extrabold text-sm sm:text-base">
+                    Xong
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. NHÂN VẬT MÈO MÁY ĐÔ RÊ MON 3D (SVG VỚI BIỂU CẢM & MỒM MẤP MÁY)
+           ===================================================================== */
+        function getDoraemonSVG(mood = 'happy', isTalking = false) {
+            let eyes = '';
+            let mouth = '';
+            let badge = '';
+            const talkCls = isTalking ? 'dora-mouth-talking' : '';
+
+            if (mood === 'excited') {
+                eyes = `
+                    <path d="M 35 42 Q 42 33 49 42" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M 51 42 Q 58 33 65 42" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+                `;
+                mouth = `
+                    <g class="${talkCls}">
+                        <path d="M 28 60 Q 50 86 72 60 Z" fill="#ef4444" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M 36 70 Q 50 63 64 70 Q 50 81 36 70 Z" fill="#fca5a5"/>
+                    </g>
+                `;
+                badge = `<text x="6" y="24" font-size="16">✨</text><text x="80" y="24" font-size="16">⭐</text>`;
+            } else if (mood === 'encourage') {
+                eyes = `
+                    <ellipse cx="42" cy="40" rx="8" ry="10" fill="#fff" stroke="#1e293b" stroke-width="2.2"/>
+                    <ellipse cx="58" cy="40" rx="8" ry="10" fill="#fff" stroke="#1e293b" stroke-width="2.2"/>
+                    <circle cx="44" cy="41" r="3.5" fill="#1e293b"/>
+                    <circle cx="56" cy="41" r="3.5" fill="#1e293b"/>
+                    <circle cx="45" cy="39.5" r="1.3" fill="#fff"/>
+                    <circle cx="57" cy="39.5" r="1.3" fill="#fff"/>
+                `;
+                mouth = isTalking
+                    ? `<ellipse cx="50" cy="67" rx="11" ry="7" fill="#f87171" stroke="#1e293b" stroke-width="2.4" class="${talkCls}"/>`
+                    : `<path d="M 36 66 Q 50 75 64 66" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>`;
+                badge = `<text x="79" y="24" font-size="15">💪</text>`;
+            } else {
+                eyes = `
+                    <ellipse cx="42" cy="40" rx="8.5" ry="10.5" fill="#fff" stroke="#1e293b" stroke-width="2.2"/>
+                    <ellipse cx="58" cy="40" rx="8.5" ry="10.5" fill="#fff" stroke="#1e293b" stroke-width="2.2"/>
+                    <circle cx="44" cy="40" r="3.5" fill="#1e293b"/>
+                    <circle cx="56" cy="40" r="3.5" fill="#1e293b"/>
+                    <circle cx="45" cy="38.5" r="1.4" fill="#fff"/>
+                    <circle cx="57" cy="38.5" r="1.4" fill="#fff"/>
+                `;
+                mouth = `
+                    <g class="${talkCls}">
+                        <path d="M 30 60 Q 50 82 70 60" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M 34 63 Q 50 78 66 63" fill="#f87171" opacity="0.85"/>
+                    </g>
+                `;
+            }
+
+            return `
+            <svg viewBox="0 0 100 105" class="w-full h-full drop-shadow-lg">
+                <defs>
+                    <radialGradient id="dBlue" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#38bdf8"/>
+                        <stop offset="65%" stop-color="#0284c7"/>
+                        <stop offset="100%" stop-color="#0369a1"/>
+                    </radialGradient>
+                    <radialGradient id="dFace" cx="45%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="85%" stop-color="#f1f5f9"/>
+                        <stop offset="100%" stop-color="#e2e8f0"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="14" cy="76" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+                <circle cx="86" cy="76" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+                <path d="M 24 78 Q 50 96 76 78 L 72 95 Q 50 101 28 95 Z" fill="url(#dBlue)" stroke="#1e293b" stroke-width="2.2"/>
+                <path d="M 33 82 Q 50 93 67 82 L 65 92 Q 50 97 35 92 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+                <circle cx="50" cy="48" r="38" fill="url(#dBlue)" stroke="#1e293b" stroke-width="2.5"/>
+                <ellipse cx="36" cy="20" rx="10" ry="4.5" transform="rotate(-20 36 20)" fill="#ffffff" opacity="0.45"/>
+                <ellipse cx="50" cy="53" rx="31" ry="28" fill="url(#dFace)" stroke="#1e293b" stroke-width="2"/>
+                ${eyes}
+                <circle cx="50" cy="51" r="5.5" fill="#ef4444" stroke="#1e293b" stroke-width="1.8"/>
+                <circle cx="48.2" cy="49.2" r="1.6" fill="#ffffff"/>
+                <line x1="50" y1="56.5" x2="50" y2="66" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="23" y1="51" x2="38" y2="54" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="21" y1="58" x2="37" y2="58" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="23" y1="65" x2="38" y2="62" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="77" y1="51" x2="62" y2="54" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="79" y1="58" x2="63" y2="58" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="77" y1="65" x2="62" y2="62" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+                ${mouth}
+                <rect x="25" y="78" width="50" height="7" rx="3.5" fill="#dc2626" stroke="#1e293b" stroke-width="2"/>
+                <circle cx="50" cy="84" r="6.5" fill="#facc15" stroke="#1e293b" stroke-width="2"/>
+                <line x1="45" y1="83" x2="55" y2="83" stroke="#1e293b" stroke-width="1.5"/>
+                <circle cx="50" cy="86" r="1.5" fill="#1e293b"/>
+                ${badge}
+            </svg>`;
+        }
+
+        /* =====================================================================
+           2. BỘ MÁY PHÁT ÂM TIẾNG VIỆT 2 LỚP CHUẨN GIỌNG NỮ MIỀN BẮC (TUYẾT MAI)
+              - Lớp 1: Web Speech API lọc nghiêm ngặt vi-VN nữ miền Bắc (rate 0.85, pitch 1.12)
+              - Lớp 2: Dự phòng Google Translate TTS tiếng Việt (tl=vi) chia câu < 160 ký tự
+              - Vietnamese Phonics Normalizer: Đọc chuẩn chữ cái đơn, đánh vần & dấu thanh
+           ===================================================================== */
+        let soundEnabled = true;
+        let audioCtx = null;
+        let viVoices = [];
+        let selectedVoiceMode = 'auto'; // 'auto' | 'online_vi' | voiceURI
+        let voiceRate = 0.85;
+        let voicePitch = 1.12;
+        let currentMood = 'happy';
+        let activeSpeechId = 0;
+        let speechTimer = null;
+        let fallbackAudio = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+        }
+
+        // Lọc nghiêm ngặt giọng Tiếng Việt chuẩn (loại bỏ tuyệt đối tiếng Anh & ngoại ngữ)
+        function isStrictVietnameseVoice(voice) {
+            if (!voice) return false;
+            const name = (voice.name || '').toLowerCase();
+            const lang = (voice.lang || '').toLowerCase().replace('_', '-');
+
+            if (lang.startsWith('en') || lang.startsWith('zh') || lang.startsWith('ja') || lang.startsWith('ko') || lang.startsWith('fr') || lang.startsWith('es')) {
+                return false;
+            }
+            if (lang === 'vi' || lang.startsWith('vi-')) return true;
+
+            const viKeywords = ['vietnam', 'tiếng việt', 'linh', 'mai', 'lan', 'an', 'hà nội', 'hoaimy', 'hoài my', 'namminh', 'nam minh'];
+            return viKeywords.some(k => name.includes(k));
+        }
+
+        // Chấm điểm ưu tiên giọng nữ miền Bắc Việt Nam chuẩn (Microsoft An, Google Tiếng Việt, Linh, Mai, Lan, Hà Nội...)
+        function scoreNorthernFemaleViVoice(voice) {
+            if (!isStrictVietnameseVoice(voice)) return -1;
+            const name = (voice.name || '').toLowerCase();
+            const lang = (voice.lang || '').toLowerCase().replace('_', '-');
+            let s = 100;
+
+            if (lang === 'vi-vn') s += 40;
+            // Ưu tiên cao nhất cho giọng nữ miền Bắc chuẩn
+            if (name.includes('microsoft an') || name.includes('an online') || name.includes('an -')) s += 80;
+            if (name.includes('linh') || name.includes('mai') || name.includes('lan') || name.includes('hà nội')) s += 75;
+            if (name.includes('google') && (name.includes('tiếng việt') || name.includes('vietnam'))) s += 70;
+            if (name.includes('natural') || name.includes('online')) s += 35;
+            if (name.includes('female') || name.includes('nữ')) s += 25;
+
+            // Giảm điểm giọng miền Nam (Hoài My) hoặc giọng nam (Nam Minh) để ưu tiên nữ miền Bắc
+            if (name.includes('hoaimy') || name.includes('hoài my')) s -= 30;
+            if (name.includes('namminh') || name.includes('nam minh') || name.includes('male')) s -= 40;
+            return s;
+        }
+
+        function loadViVoices() {
+            if ('speechSynthesis' in window) {
+                const all = window.speechSynthesis.getVoices();
+                viVoices = all
+                    .map(v => ({ v, score: scoreNorthernFemaleViVoice(v) }))
+                    .filter(item => item.score > 0)
+                    .sort((a, b) => b.score - a.score)
+                    .map(item => item.v);
+            } else {
+                viVoices = [];
+            }
+            refreshVoiceModalUI();
+        }
+
+        function refreshVoiceModalUI() {
+            const sel = document.getElementById('voice-select');
+            const box = document.getElementById('voice-status-box');
+            if (sel) {
+                let html = '';
+                if (viVoices.length > 0) {
+                    html += `<option value="auto">✨ Tự động: Giọng bạn Tuyết Mai nữ miền Bắc (${viVoices[0].name})</option>`;
+                    viVoices.forEach(v => {
+                        html += `<option value="${v.voiceURI}">🗣️ Trình duyệt: ${v.name} [${v.lang}]</option>`;
+                    });
+                    html += `<option value="online_vi">☁️ Giọng bạn Tuyết Mai trực tuyến (Tiếng Việt miền Bắc chuẩn)</option>`;
+                } else {
+                    html += `<option value="auto">☁️ Tự động: Giọng bạn Tuyết Mai trực tuyến (Tiếng Việt miền Bắc chuẩn)</option>`;
+                }
+                sel.innerHTML = html;
+                sel.value = selectedVoiceMode;
+            }
+            if (box) {
+                if (viVoices.length > 0 && selectedVoiceMode !== 'online_vi') {
+                    box.className = 'mb-4 p-3 rounded-2xl text-xs sm:text-sm font-bold border-2 bg-emerald-50 border-emerald-300 text-emerald-900';
+                    box.innerHTML = `✅ Đang sử dụng <strong>Lớp 1 (Giọng trình duyệt vi-VN)</strong>: <strong>${viVoices[0].name}</strong> — chuẩn giọng nữ miền Bắc, tròn vành rõ chữ!`;
+                } else {
+                    box.className = 'mb-4 p-3 rounded-2xl text-xs sm:text-sm font-bold border-2 bg-amber-50 border-amber-300 text-amber-900';
+                    box.innerHTML = `☁️ Đang sử dụng <strong>Lớp 2 (Giọng bạn Tuyết Mai trực tuyến vi-VN)</strong> — phát âm tiếng Việt miền Bắc chuẩn xác, không đọc nhầm tiếng Anh.`;
+                }
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            loadViVoices();
+            window.speechSynthesis.onvoiceschanged = loadViVoices;
+            setTimeout(loadViVoices, 300);
+            setTimeout(loadViVoices, 1000);
+        }
+
+        function getActiveNativeViVoice() {
+            if (!viVoices.length) loadViVoices();
+            if (selectedVoiceMode === 'online_vi' || !viVoices.length) return null;
+            if (selectedVoiceMode === 'auto') return viVoices[0];
+            return viVoices.find(v => v.voiceURI === selectedVoiceMode) || viVoices[0];
+        }
+
+        /* Từ điển chuẩn hóa ngữ âm tiếng Việt (Vietnamese Phonics Normalizer) */
+        const EXACT_PHONICS_DICTIONARY = {
+            'o': 'chữ o',
+            'ô': 'chữ ô',
+            'ơ': 'chữ ơ',
+            'mo': 'mo',
+            'mò': 'mò',
+            'mó': 'mó',
+            'mỏ': 'mỏ',
+            'mõ': 'mõ',
+            'mọ': 'mọ',
+            'rô': 'rô',
+            'rồ': 'rồ',
+            'rố': 'rố',
+            'rổ': 'rổ',
+            'rỗ': 'rỗ',
+            'rộ': 'rộ',
+            'nơ': 'nơ',
+            'nờ': 'nờ',
+            'nớ': 'nớ',
+            'nở': 'nở',
+            'nỡ': 'nỡ',
+            'nợ': 'nợ',
+            'cờ': 'cờ',
+            'bơ': 'bơ',
+            'vở': 'vở',
+            'vỏ sò': 'vỏ sò',
+            'ô tô': 'ô tô',
+            'rổ mơ': 'rổ mơ',
+            'nơ to': 'nơ to'
+        };
+
+        function normalizeVietnamesePhonics(rawText) {
+            if (!rawText) return '';
+            const trimmedLower = rawText.trim().toLowerCase();
+            if (Object.prototype.hasOwnProperty.call(EXACT_PHONICS_DICTIONARY, trimmedLower)) {
+                return EXACT_PHONICS_DICTIONARY[trimmedLower];
+            }
+
+            let text = rawText
+                // Xóa biểu tượng cảm xúc để bộ đọc không đọc tên emoji
+                .replace(/[🎁🐰🐶🦢🐄👩‍🏫🚗☂️🪣🚩🥑📓🎀🐚🧺🐝✨⭐🏆🏠⬅️🔊🔄👑🏅🌟💡💪🔍📖✍️🖼️]/g, '')
+                // Phiên âm tự nhiên cho tên nhân vật
+                .replace(/\bĐô Rê Mon\b/gi, 'Đô-rê-mon')
+                // Chuẩn hóa các mẫu đánh vần
+                .replace(/\bm\s*-\s*o\s*-\s*mo\b/gi, 'mờ, o, mo')
+                .replace(/\br\s*-\s*ô\s*-\s*rô\b/gi, 'rờ, ô, rô')
+                .replace(/\bn\s*-\s*ơ\s*-\s*nơ\b/gi, 'nờ, ơ, nơ')
+                .replace(/\bm\s*\+\s*o\s*=\s*mo\b/gi, 'mờ cộng o bằng mo')
+                .replace(/\br\s*\+\s*ô\s*=\s*rô\b/gi, 'rờ cộng ô bằng rô')
+                .replace(/\bn\s*\+\s*ơ\s*=\s*nơ\b/gi, 'nờ cộng ơ bằng nơ')
+                // Chuẩn hóa chữ cái đơn O, Ô, Ơ đứng độc lập trong câu để tránh đọc thành chữ tiếng Anh
+                .replace(/(^|[\s"'(.,:;!?-])([Oo])(?=([\s"')..,;:!?-]|$))/g, '$1chữ o')
+                .replace(/(^|[\s"'(.,:;!?-])([Ôô])(?=([\s"')..,;:!?-]|$))/g, '$1chữ ô')
+                .replace(/(^|[\s"'(.,:;!?-])([Ơơ])(?=([\s"')..,;:!?-]|$))/g, '$1chữ ơ')
+                .replace(/[–—]/g, ', ')
+                .replace(/\s+/g, ' ')
+                .trim();
+
+            return text;
+        }
+
+        // Chia câu thông minh dưới 160 ký tự theo dấu ngắt câu để đảm bảo cả Lớp 1 và Lớp 2 đọc mượt
+        function splitSmartChunks(text, maxLen = 155) {
+            const rawSentences = (text.match(/[^.!?]+[.!?]*/g) || [text])
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            const chunks = [];
+            for (const sentence of rawSentences) {
+                if (sentence.length <= maxLen) {
+                    chunks.push(sentence);
+                } else {
+                    const subParts = sentence.split(/([,;:])/).reduce((acc, part) => {
+                        if (!part) return acc;
+                        if (/^[,;:]$/.test(part) && acc.length > 0) {
+                            acc[acc.length - 1] += part;
+                        } else {
+                            acc.push(part.trim());
+                        }
+                        return acc;
+                    }, []);
+
+                    let current = '';
+                    for (const part of subParts) {
+                        if ((current + ' ' + part).trim().length <= maxLen) {
+                            current = (current + ' ' + part).trim();
+                        } else {
+                            if (current) chunks.push(current);
+                            current = part.slice(0, maxLen);
+                        }
+                    }
+                    if (current) chunks.push(current);
+                }
+            }
+            return chunks;
+        }
+
+        function setDoraTalkingVisual(isTalking) {
+            ['welcome-dora-box', 'hub-dora-box', 'mg-dora-box'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.offsetParent !== null) {
+                    el.innerHTML = getDoraemonSVG(id === 'mg-dora-box' ? currentMood : 'happy', isTalking);
+                }
+            });
+            const spIcon = document.getElementById('mg-speaker-icon');
+            if (spIcon) spIcon.classList.toggle('speaking-pulse', isTalking);
+        }
+
+        // Cơ chế hàng đợi âm thanh chống chồng chéo: hủy ngay câu đọc cũ trước khi phát câu mới
+        function cancelSpeech() {
+            activeSpeechId++;
+            clearTimeout(speechTimer);
+            if ('speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+            if (fallbackAudio) {
+                try {
+                    fallbackAudio.pause();
+                    fallbackAudio.src = '';
+                } catch (e) {}
+                fallbackAudio = null;
+            }
+            setDoraTalkingVisual(false);
+        }
+
+        // Lớp 2: Dự phòng Google Translate TTS tiếng Việt (tl=vi) chia câu < 160 ký tự
+        function playOnlineViTTS(chunks, token, onComplete) {
+            let i = 0;
+            function nextOnline() {
+                if (token !== activeSpeechId || !soundEnabled) {
+                    setDoraTalkingVisual(false);
+                    return;
+                }
+                if (i >= chunks.length) {
+                    setDoraTalkingVisual(false);
+                    if (typeof onComplete === 'function') onComplete();
+                    return;
+                }
+                const part = chunks[i++].slice(0, 158);
+                const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q=${encodeURIComponent(part)}`;
+                const audio = new Audio(url);
+                fallbackAudio = audio;
+                audio.playbackRate = Math.min(1.04, Math.max(0.82, voiceRate + 0.05));
+
+                audio.onplay = () => {
+                    if (token === activeSpeechId) setDoraTalkingVisual(true);
+                };
+                audio.onended = () => {
+                    if (token !== activeSpeechId) return;
+                    if (i < chunks.length) {
+                        setDoraTalkingVisual(false);
+                        speechTimer = setTimeout(nextOnline, 150);
+                    } else {
+                        setDoraTalkingVisual(false);
+                        if (typeof onComplete === 'function') onComplete();
+                    }
+                };
+                audio.onerror = () => {
+                    setDoraTalkingVisual(false);
+                    playChime();
+                    if (typeof onComplete === 'function') onComplete();
+                };
+                audio.play().catch(() => {
+                    setDoraTalkingVisual(false);
+                    playChime();
+                    if (typeof onComplete === 'function') onComplete();
+                });
+            }
+            nextOnline();
+        }
+
+        // Hàm phát âm chính: Ưu tiên Lớp 1 (Web Speech API vi-VN nữ miền Bắc), tự động chuyển Lớp 2 nếu thiếu vi-VN
+        function speakText(text, onComplete) {
+            if (!soundEnabled) {
+                if (typeof onComplete === 'function') onComplete();
+                return;
+            }
+            cancelSpeech();
+            initAudio();
+
+            const normalized = normalizeVietnamesePhonics(text);
+            if (!normalized) {
+                if (typeof onComplete === 'function') onComplete();
+                return;
+            }
+
+            const chunks = splitSmartChunks(normalized, 155);
+            const token = ++activeSpeechId;
+            const voice = getActiveNativeViVoice();
+
+            if (!voice || !isStrictVietnameseVoice(voice)) {
+                playOnlineViTTS(chunks, token, onComplete);
+                return;
+            }
+
+            let idx = 0;
+            function nextNative() {
+                if (token !== activeSpeechId || !soundEnabled) {
+                    setDoraTalkingVisual(false);
+                    return;
+                }
+                if (idx >= chunks.length) {
+                    setDoraTalkingVisual(false);
+                    if (typeof onComplete === 'function') onComplete();
+                    return;
+                }
+
+                const utter = new SpeechSynthesisUtterance(chunks[idx++]);
+                utter.voice = voice;
+                utter.lang = 'vi-VN';
+                utter.rate = voiceRate;
+                utter.pitch = voicePitch;
+                utter.volume = 1.0;
+
+                utter.onstart = () => {
+                    if (token === activeSpeechId) setDoraTalkingVisual(true);
+                };
+                utter.onend = () => {
+                    if (token !== activeSpeechId) return;
+                    if (idx < chunks.length) {
+                        setDoraTalkingVisual(false);
+                        speechTimer = setTimeout(nextNative, 160);
+                    } else {
+                        setDoraTalkingVisual(false);
+                        if (typeof onComplete === 'function') onComplete();
+                    }
+                };
+                utter.onerror = () => {
+                    if (token === activeSpeechId) {
+                        setDoraTalkingVisual(false);
+                        playOnlineViTTS(chunks.slice(idx - 1), token, onComplete);
+                    }
+                };
+
+                try {
+                    window.speechSynthesis.speak(utter);
+                } catch (e) {
+                    playOnlineViTTS(chunks.slice(idx - 1), token, onComplete);
+                }
+            }
+            nextNative();
+        }
+
+        /* =====================================================================
+           3. HIỆU ỨNG ÂM THANH WEB AUDIO API (SFX)
+           ===================================================================== */
+        function playChime() {
+            if (!soundEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(660, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.14);
+            gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.19);
+        }
+
+        function playOpenBoxSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+            const freqs = [392, 523.25, 659.25, 783.99];
+            freqs.forEach((f, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(f, audioCtx.currentTime + i * 0.06);
+                gain.gain.setValueAtTime(0.18, audioCtx.currentTime + i * 0.06);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.06 + 0.25);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + i * 0.06);
+                osc.stop(audioCtx.currentTime + i * 0.06 + 0.26);
+            });
+        }
+
+        function playSuccessSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((f, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(f, audioCtx.currentTime + i * 0.08);
+                gain.gain.setValueAtTime(0.24, audioCtx.currentTime + i * 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.08 + 0.34);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + i * 0.08);
+                osc.stop(audioCtx.currentTime + i * 0.08 + 0.35);
+            });
+        }
+
+        function playGentleWrongSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(310, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(190, audioCtx.currentTime + 0.28);
+            gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.31);
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const ic = soundEnabled ? '🔊' : '🔇';
+            ['global-sound-icon', 'hub-sound-icon', 'mg-sound-icon'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = ic;
+            });
+            if (!soundEnabled) cancelSpeech();
+        }
+
+        function openVoiceSettings() {
+            loadViVoices();
+            document.getElementById('modal-voice').classList.remove('hidden');
+        }
+        function closeVoiceSettings() {
+            document.getElementById('modal-voice').classList.add('hidden');
+        }
+        function onVoiceModeChange() {
+            selectedVoiceMode = document.getElementById('voice-select').value;
+            refreshVoiceModalUI();
+        }
+        function onVoiceSliderInput() {
+            voiceRate = parseFloat(document.getElementById('voice-rate-range').value);
+            voicePitch = parseFloat(document.getElementById('voice-pitch-range').value);
+            document.getElementById('voice-rate-val').textContent = `${voiceRate.toFixed(2)}x`;
+            document.getElementById('voice-pitch-val').textContent = `${voicePitch.toFixed(2)}`;
+        }
+        function testTuyetMaiVoice() {
+            const name = getChildName();
+            speakText(`Xin chào ${name}! Tớ là Tuyết Mai đây. Hôm nay chúng mình cùng mở 10 hộp quà bí mật để học chữ o, ô, ơ nhé!`);
+        }
+
+        /* =====================================================================
+           4. TRANH VẼ SVG CHUẨN SÁCH GIÁO KHOA CHO TẤT CẢ CÁC HỘP QUÀ
+           ===================================================================== */
+        function getPictureSVG(key) {
+            const svgs = {
+                // Hộp 2: thỏ, chó, cò, bò
+                tho: `<svg viewBox="0 0 120 110" class="w-24 h-22 sm:w-28 sm:h-24 mx-auto drop-shadow">
+                    <ellipse cx="45" cy="28" rx="9" ry="24" transform="rotate(-10 45 28)" fill="#f8fafc" stroke="#64748b" stroke-width="2.5"/>
+                    <ellipse cx="45" cy="28" rx="4.5" ry="17" transform="rotate(-10 45 28)" fill="#fbcfe8"/>
+                    <ellipse cx="75" cy="28" rx="9" ry="24" transform="rotate(10 75 28)" fill="#f8fafc" stroke="#64748b" stroke-width="2.5"/>
+                    <ellipse cx="75" cy="28" rx="4.5" ry="17" transform="rotate(10 75 28)" fill="#fbcfe8"/>
+                    <circle cx="60" cy="68" r="28" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+                    <circle cx="49" cy="63" r="3.5" fill="#1e293b"/>
+                    <circle cx="71" cy="63" r="3.5" fill="#1e293b"/>
+                    <polygon points="56,71 64,71 60,76" fill="#f43f5e"/>
+                    <path d="M 52 80 Q 60 86 68 80" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>`,
+                cho: `<svg viewBox="0 0 120 110" class="w-24 h-22 sm:w-28 sm:h-24 mx-auto drop-shadow">
+                    <ellipse cx="32" cy="56" rx="11" ry="22" transform="rotate(18 32 56)" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
+                    <ellipse cx="88" cy="56" rx="11" ry="22" transform="rotate(-18 88 56)" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
+                    <circle cx="60" cy="60" r="28" fill="#d97706" stroke="#451a03" stroke-width="2.5"/>
+                    <circle cx="49" cy="55" r="3.8" fill="#1e293b"/>
+                    <circle cx="71" cy="55" r="3.8" fill="#1e293b"/>
+                    <ellipse cx="60" cy="67" rx="12" ry="9" fill="#fef3c7"/>
+                    <ellipse cx="60" cy="64" rx="5.5" ry="4" fill="#1e293b"/>
+                    <path d="M 55 74 Q 60 82 65 74" fill="#ef4444" stroke="#451a03" stroke-width="1.8"/>
+                </svg>`,
+                co: `<svg viewBox="0 0 120 110" class="w-24 h-22 sm:w-28 sm:h-24 mx-auto drop-shadow">
+                    <path d="M 56 80 L 56 102 M 66 80 L 66 102" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="56" cy="68" rx="22" ry="15" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+                    <path d="M 70 62 Q 82 40 72 24" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 70 62 Q 82 40 72 24" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="72" cy="22" r="9" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+                    <polygon points="80,20 104,24 80,27" fill="#f97316" stroke="#9a3412" stroke-width="1.8"/>
+                    <circle cx="74" cy="20" r="2" fill="#1e293b"/>
+                </svg>`,
+                bo: `<svg viewBox="0 0 120 110" class="w-24 h-22 sm:w-28 sm:h-24 mx-auto drop-shadow">
+                    <path d="M 38 30 Q 28 16 42 22 M 82 30 Q 92 16 78 22" fill="#fde047" stroke="#78350f" stroke-width="2.5"/>
+                    <rect x="34" y="28" width="52" height="58" rx="22" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+                    <circle cx="44" cy="42" r="9" fill="#334155"/>
+                    <circle cx="48" cy="52" r="3.5" fill="#0f172a"/>
+                    <circle cx="72" cy="52" r="3.5" fill="#0f172a"/>
+                    <ellipse cx="60" cy="72" rx="21" ry="13" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
+                    <circle cx="52" cy="72" r="2.8" fill="#831843"/>
+                    <circle cx="68" cy="72" r="2.8" fill="#831843"/>
+                </svg>`,
+
+                // Hộp 4: cô, ô tô, cái ô, cái xô
+                co_giao: `<svg viewBox="0 0 120 110" class="w-24 h-22 sm:w-28 sm:h-24 mx-auto drop-shadow">
+                    <rect x="14" y="14" width="92" height="58" rx="8" fill="#15803d" stroke="#78350f" stroke-width="4"/>
+                    <text x="60" y="45" fill="#ffffff" font-size="18" font-weight="900" text-anchor="middle">O Ô Ơ</text>
+                    <circle cx="42" cy="72" r="12" fill="#fde68a" stroke="#78350f" stroke-width="2"/>
+                    <path d="M 30 70 Q 42 54 54 70" fill="#1e293b"/>
+                    <path d="M 26 98 Q 42 82 58 98 Z" fill="#f43f5e" stroke="#9f1239" stroke-width="2"/>
+                </svg>`,
+                oto: `<svg viewBox="0 0 180 125" class="w-32 h-24 sm:w-36 sm:h-26 mx-auto drop-shadow">
+                    <path d="M 46 54 L 64 26 Q 68 22 75 22 L 112 22 Q 119 22 124 27 L 140 54 Z" fill="#fbbf24" stroke="#78350f" stroke-width="2.8" stroke-linejoin="round"/>
+                    <path d="M 55 51 L 68 30 L 89 30 L 89 51 Z" fill="#bae6fd" stroke="#0369a1" stroke-width="2.2"/>
+                    <path d="M 96 51 L 96 30 L 116 30 L 130 51 Z" fill="#bae6fd" stroke="#0369a1" stroke-width="2.2"/>
+                    <rect x="22" y="52" width="136" height="36" rx="14" fill="#f59e0b" stroke="#78350f" stroke-width="2.8"/>
+                    <circle cx="56" cy="90" r="17" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+                    <circle cx="56" cy="90" r="7.5" fill="#e2e8f0"/>
+                    <circle cx="126" cy="90" r="17" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+                    <circle cx="126" cy="90" r="7.5" fill="#e2e8f0"/>
+                </svg>`,
+                cai_o: `<svg viewBox="0 0 120 110" class="w-24 h-22 sm:w-28 sm:h-24 mx-auto drop-shadow">
+                    <path d="M 60 16 L 60 88 Q 60 98 50 98 Q 43 98 43 90" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M 18 54 C 18 24, 102 24, 102 54 Q 88 48 74 54 Q 60 48 46 54 Q 32 48 18 54 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+                    <path d="M 46 54 C 46 26, 74 26, 74 54 Q 60 48 46 54 Z" fill="#facc15" stroke="#0369a1" stroke-width="2"/>
+                </svg>`,
+                cai_xo: `<svg viewBox="0 0 120 110" class="w-24 h-22 sm:w-28 sm:h-24 mx-auto drop-shadow">
+                    <path d="M 32 36 Q 60 12 88 36" fill="none" stroke="#475569" stroke-width="3.5"/>
+                    <path d="M 30 36 L 90 36 L 80 94 Q 78 98 72 98 L 48 98 Q 42 98 40 94 Z" fill="#fb7185" stroke="#9f1239" stroke-width="2.5"/>
+                    <ellipse cx="60" cy="36" rx="30" ry="6" fill="#fecdd3" stroke="#9f1239" stroke-width="2.2"/>
+                </svg>`,
+
+                // Hộp 6: cờ, bơ, vở, nơ
+                la_co: `<svg viewBox="0 0 120 110" class="w-24 h-22 sm:w-28 sm:h-24 mx-auto drop-shadow">
+                    <line x1="26" y1="16" x2="26" y2="98" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+                    <rect x="28" y="20" width="72" height="46" rx="4" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+                    <polygon points="64,31 67,40 77,40 69,46 72,55 64,49 56,55 59,46 51,40 61,40" fill="#facc15"/>
+                </svg>`,
+                qua_bo: `<svg viewBox="0 0 120 110" class="w-24 h-22 sm:w-28 sm:h-24 mx-auto drop-shadow">
+                    <path d="M 60 18 C 76 18, 88 52, 88 72 C 88 90, 75 98, 60 98 C 45 98, 32 90, 32 72 C 32 52, 44 18, 60 18 Z" fill="#15803d" stroke="#14532d" stroke-width="2.5"/>
+                    <path d="M 60 25 C 72 25, 81 54, 81 71 C 81 85, 71 91, 60 91 C 49 91, 39 85, 39 71 C 39 54, 48 25, 60 25 Z" fill="#bef264"/>
+                    <circle cx="60" cy="71" r="14" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+                </svg>`,
+                quyen_vo: `<svg viewBox="0 0 120 110" class="w-24 h-22 sm:w-28 sm:h-24 mx-auto drop-shadow">
+                    <rect x="28" y="18" width="64" height="76" rx="8" fill="#f97316" stroke="#9a3412" stroke-width="2.5"/>
+                    <rect x="42" y="32" width="38" height="24" rx="4" fill="#ffffff" stroke="#9a3412" stroke-width="1.8"/>
+                    <line x1="48" y1="41" x2="74" y2="41" stroke="#64748b" stroke-width="2"/>
+                    <line x1="48" y1="48" x2="68" y2="48" stroke="#64748b" stroke-width="2"/>
+                    <line x1="35" y1="18" x2="35" y2="94" stroke="#7c2d12" stroke-width="3"/>
+                </svg>`,
+                cai_no: `<svg viewBox="0 0 180 125" class="w-32 h-24 sm:w-36 sm:h-26 mx-auto drop-shadow">
+                    <path d="M 84 66 L 56 110 L 72 104 L 82 113 L 90 70 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M 96 66 L 124 110 L 108 104 L 98 113 L 90 70 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M 84 56 L 34 26 Q 22 42 24 60 Q 22 78 34 92 L 84 64 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.8" stroke-linejoin="round"/>
+                    <path d="M 96 56 L 146 26 Q 158 42 156 60 Q 158 78 146 92 L 96 64 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.8" stroke-linejoin="round"/>
+                    <rect x="79" y="46" width="22" height="28" rx="8" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2.8"/>
+                </svg>`,
+
+                // Hộp 8: vỏ sò, rổ mơ (ô tô và nơ to dùng chung oto & cai_no)
+                voso: `<svg viewBox="0 0 180 125" class="w-44 h-32 sm:w-52 sm:h-36 mx-auto drop-shadow-md">
+                    <g transform="translate(46, 52)">
+                        <path d="M -28 8 C -34 -18, -14 -32, 0 -32 C 14 -32, 34 -18, 28 8 L 14 22 L -14 22 Z" fill="#c084fc" stroke="#6b21a8" stroke-width="2.5"/>
+                        <path d="M 0 20 L -18 -18 M 0 20 L -7 -27 M 0 20 L 7 -27 M 0 20 L 18 -18" stroke="#7e22ce" stroke-width="2" stroke-linecap="round"/>
+                        <rect x="-12" y="20" width="24" height="7" rx="3.5" fill="#e9d5ff" stroke="#6b21a8" stroke-width="2"/>
+                    </g>
+                    <g transform="translate(132, 48)">
+                        <path d="M -26 6 C -30 -16, -12 -28, 0 -28 C 12 -28, 30 -16, 26 6 L 12 20 L -12 20 Z" fill="#fb7185" stroke="#9f1239" stroke-width="2.5"/>
+                        <path d="M 0 18 L -16 -15 M 0 18 L -6 -24 M 0 18 L 6 -24 M 0 18 L 16 -15" stroke="#be123c" stroke-width="2" stroke-linecap="round"/>
+                        <rect x="-11" y="18" width="22" height="6" rx="3" fill="#fecdd3" stroke="#9f1239" stroke-width="2"/>
+                    </g>
+                    <g transform="translate(90, 86)">
+                        <path d="M -30 4 C -35 -18, -15 -30, 0 -30 C 15 -30, 35 -18, 30 4 L 15 18 L -15 18 Z" fill="#fdba74" stroke="#9a3412" stroke-width="2.5"/>
+                        <path d="M 0 16 L -18 -16 M 0 16 L -7 -25 M 0 16 L 7 -25 M 0 16 L 18 -16" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/>
+                        <rect x="-13" y="16" width="26" height="7" rx="3.5" fill="#ffedd5" stroke="#9a3412" stroke-width="2"/>
+                    </g>
+                </svg>`,
+                romo: `<svg viewBox="0 0 180 125" class="w-44 h-32 sm:w-52 sm:h-36 mx-auto drop-shadow-md">
+                    <g stroke="#3f6212" stroke-width="1.8">
+                        <circle cx="56" cy="52" r="12" fill="#a3e635"/>
+                        <circle cx="76" cy="46" r="13" fill="#bef264"/>
+                        <circle cx="98" cy="45" r="13" fill="#fde047"/>
+                        <circle cx="120" cy="50" r="12" fill="#a3e635"/>
+                        <circle cx="46" cy="62" r="12" fill="#facc15"/>
+                        <circle cx="67" cy="60" r="13" fill="#84cc16"/>
+                        <circle cx="89" cy="59" r="13" fill="#a3e635"/>
+                        <circle cx="110" cy="60" r="13" fill="#fde047"/>
+                        <circle cx="131" cy="61" r="12" fill="#84cc16"/>
+                        <circle cx="79" cy="43" r="4" fill="#fb923c" stroke="none" opacity="0.65"/>
+                        <circle cx="101" cy="42" r="4" fill="#fb923c" stroke="none" opacity="0.65"/>
+                        <circle cx="92" cy="56" r="4" fill="#fb923c" stroke="none" opacity="0.65"/>
+                    </g>
+                    <path d="M 32 62 L 148 62 L 132 104 Q 128 112 116 112 L 64 112 Q 52 112 48 104 Z" fill="#d97706" stroke="#78350f" stroke-width="2.8" stroke-linejoin="round"/>
+                    <path d="M 46 66 L 62 110 M 68 66 L 82 110 M 90 66 L 100 110 M 112 66 L 118 110 M 134 66 L 128 106" stroke="#92400e" stroke-width="2.2"/>
+                    <path d="M 38 78 L 142 78 M 43 93 L 137 93" stroke="#fbbf24" stroke-width="2.2"/>
+                    <rect x="28" y="57" width="124" height="10" rx="5" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+                </svg>`
+            };
+            return svgs[key] || '';
+        }
+
+        /* =====================================================================
+           5. DỮ LIỆU 10 HỘP QUÀ BÍ MẬT (BÁM SÁT BÀI 16: O o - Ô ô - Ơ ơ)
+           ===================================================================== */
+        const GIFT_BOXES = [
+            {
+                id: 1,
+                title: 'Kính Lúp Thần Kỳ: Nhận Biết O, Ô, Ơ',
+                shortLabel: 'Nhận diện O, Ô, Ơ',
+                gradient: 'from-rose-400 via-red-500 to-rose-600',
+                shadow: '#9f1239',
+                emoji: '🔍',
+                instruction: 'O tròn như quả trứng gà, Ô thì đội mũ, Ơ thì thêm râu. Bé hãy tìm đúng 3 chữ cái theo lời gọi nhé!'
+            },
+            {
+                id: 2,
+                title: 'Gọi Tên Hình Chứa Âm O',
+                shortLabel: 'Thỏ, chó, cò, bò',
+                gradient: 'from-amber-400 via-orange-500 to-amber-600',
+                shadow: '#9a3412',
+                emoji: '🐰',
+                instruction: 'Bé hãy chạm vào từng hình để nghe gọi tên và chọn đúng hình ảnh theo yêu cầu: thỏ, chó, cò, bò!'
+            },
+            {
+                id: 3,
+                title: 'Bé Tập Đọc Ghép Vần M - O - MO',
+                shortLabel: 'm - o - mo (thanh điệu)',
+                gradient: 'from-yellow-400 via-amber-500 to-orange-500',
+                shadow: '#a16207',
+                emoji: '📖',
+                instruction: 'Đánh vần m - o - mo! Bé hãy nghe và chọn đúng 4 tiếng có thanh điệu: mò, mó, mỏ, mọ!'
+            },
+            {
+                id: 4,
+                title: 'Gọi Tên Hình Chứa Âm Ô',
+                shortLabel: 'Cô, ô tô, cái ô, cái xô',
+                gradient: 'from-sky-400 via-blue-500 to-indigo-600',
+                shadow: '#1e40af',
+                emoji: '🚗',
+                instruction: 'Bé hãy chạm vào tranh để nghe và chọn đúng từ gọi tên cho hình minh họa có chứa âm Ô nhé!'
+            },
+            {
+                id: 5,
+                title: 'Bắt Bong Bóng Ghép Vần R - Ô - RÔ',
+                shortLabel: 'r - ô - rô (bong bóng)',
+                gradient: 'from-cyan-400 via-teal-500 to-emerald-600',
+                shadow: '#115e59',
+                emoji: '🎈',
+                instruction: 'Đánh vần r - ô - rô! Bé hãy chạm làm nổ quả bong bóng chứa đúng 4 tiếng: rồ, rố, rổ, rộ!'
+            },
+            {
+                id: 6,
+                title: 'Ghép Cặp Hình Ảnh Chứa Âm Ơ',
+                shortLabel: 'Cờ, bơ, vở, nơ',
+                gradient: 'from-emerald-400 via-green-500 to-teal-600',
+                shadow: '#166534',
+                emoji: '🎀',
+                instruction: 'Bé hãy ghép cặp Hình minh họa với Tiếng gọi tên tương ứng chứa âm Ơ: cờ, bơ, vở, nơ!'
+            },
+            {
+                id: 7,
+                title: 'Thẻ Từ Phát Sáng Ghép Vần N - Ơ - NƠ',
+                shortLabel: 'n - ơ - nơ (thẻ phát sáng)',
+                gradient: 'from-lime-400 via-green-500 to-emerald-600',
+                shadow: '#15803d',
+                emoji: '✨',
+                instruction: 'Đánh vần n - ơ - nơ! Bé hãy chọn đúng 4 thẻ từ mang thanh điệu: nờ, nớ, nở, nợ!'
+            },
+            {
+                id: 8,
+                title: 'Bé Ghép Từ Đúng Với Tranh Minh Họa',
+                shortLabel: 'vỏ sò, ô tô, rổ mơ, nơ to',
+                gradient: 'from-purple-400 via-violet-500 to-indigo-600',
+                shadow: '#4c1d95',
+                emoji: '🖼️',
+                instruction: 'Bé hãy quan sát tranh minh họa, bấm loa nghe từng thẻ từ và chọn đúng từ tương ứng nhé!'
+            },
+            {
+                id: 9,
+                title: 'Thử Thách Đọc & Xếp Câu Ứng Dụng',
+                shortLabel: 'Ồ, tổ tò vò ở tủ...',
+                gradient: 'from-fuchsia-400 via-pink-500 to-rose-600',
+                shadow: '#9d174d',
+                emoji: '🐝',
+                instruction: 'Bé hãy nghe đọc mẫu và bấm chọn các thẻ từ theo đúng thứ tự: "Ồ, tổ tò vò ở tủ. Tí sợ tò vò."'
+            },
+            {
+                id: 10,
+                title: 'Bảng Tập Tô Chữ O, Ô, Ơ',
+                shortLabel: 'Bé tập tô nét đứt',
+                gradient: 'from-pink-400 via-rose-500 to-orange-500',
+                shadow: '#be123c',
+                emoji: '✍️',
+                instruction: 'Bé hãy dùng ngón tay hoặc chuột tô theo đường nét đứt hướng dẫn của ba chữ o, ô và ơ nhé!'
+            }
+        ];
+
+        /* =====================================================================
+           6. TRẠNG THÁI CHUNG & ĐIỀU HƯỚNG MÀN HÌNH
+           ===================================================================== */
+        let childName = 'Bé Yêu';
+        let openedBoxes = new Set();
+        let score = 0;
+        let stars = 0;
+        let currentBoxId = null;
+        let currentSpeechPrompt = '';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('welcome-dora-box').innerHTML = getDoraemonSVG('happy');
+            document.getElementById('hub-dora-box').innerHTML = getDoraemonSVG('happy');
+            document.getElementById('vic-dora-box').innerHTML = getDoraemonSVG('excited');
+        });
+
+        function getChildName() {
+            const val = document.getElementById('child-name-input').value.trim();
+            return val.length > 0 ? val : 'Bé Yêu';
+        }
+
+        function speakLetterRhyme(letter) {
+            initAudio();
+            if (letter === 'O') speakText('Chữ o. O tròn như quả trứng gà!');
+            if (letter === 'Ô') speakText('Chữ ô. Ô thì đội mũ trên đầu!');
+            if (letter === 'Ơ') speakText('Chữ ơ. Ơ thì thêm râu bên cạnh!');
+        }
+
+        function speakWelcomeGreeting() {
+            const name = getChildName();
+            speakText(`Xin chào ${name}! Tớ là Tuyết Mai đồng hành cùng bạn Đô Rê Mon. Bấm nút Bắt Đầu Chơi để mở 10 hộp quà bí mật chữ o, ô, ơ nhé!`);
+        }
+
+        function enterGiftHub() {
+            initAudio();
+            childName = getChildName();
+            document.getElementById('hub-child-name').textContent = childName;
+            document.getElementById('floating-top-bar').classList.add('hidden');
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-minigame').classList.add('hidden');
+            document.getElementById('screen-victory').classList.add('hidden');
+            document.getElementById('screen-hub').classList.remove('hidden');
+
+            renderGiftBoxesGrid();
+            updateHubStats();
+            speakHubPrompt();
+        }
+
+        function goBackWelcome() {
+            cancelSpeech();
+            document.getElementById('screen-hub').classList.add('hidden');
+            document.getElementById('screen-welcome').classList.remove('hidden');
+            document.getElementById('floating-top-bar').classList.remove('hidden');
+        }
+
+        function speakHubPrompt() {
+            const remain = 10 - openedBoxes.size;
+            if (remain === 10) {
+                speakText(`${childName} ơi, trước mặt chúng mình là 10 hộp quà bí mật rực rỡ! Bé hãy chạm vào một hộp quà bất kỳ để mở nhé!`);
+            } else if (remain > 0) {
+                speakText(`Giỏi lắm ${childName}! Bé đã mở được ${openedBoxes.size} hộp quà rồi, chỉ còn ${remain} hộp nữa thôi. Chọn tiếp một hộp quà nào!`);
+            } else {
+                speakText(`Hoan hô ${childName}! Bé đã mở hết cả 10 hộp quà bí mật rồi! Bấm nút Nhận Huy Hiệu để xem phần thưởng nhé!`);
+            }
+        }
+
+        function updateHubStats() {
+            document.getElementById('hub-opened-count').textContent = openedBoxes.size;
+            document.getElementById('hub-stars').textContent = stars;
+            document.getElementById('hub-score').textContent = score;
+            document.getElementById('mg-stars').textContent = stars;
+            document.getElementById('mg-score').textContent = score;
+            document.getElementById('hub-progress-fill').style.width = `${(openedBoxes.size / 10) * 100}%`;
+
+            const btnSummary = document.getElementById('btn-view-summary');
+            if (openedBoxes.size === 10) {
+                btnSummary.classList.remove('hidden');
+                document.getElementById('hub-guide-text').textContent = `Tuyệt vời! ${childName} đã mở hết 10 hộp quà! Bấm "Nhận Huy Hiệu" nhé!`;
+            } else {
+                btnSummary.classList.add('hidden');
+                document.getElementById('hub-guide-text').textContent = `${childName} hãy chạm vào một Hộp Quà Bí Mật để khám phá chữ O, Ô, Ơ nhé!`;
+            }
+        }
+
+        function renderGiftBoxesGrid() {
+            const grid = document.getElementById('gift-boxes-grid');
+            grid.innerHTML = GIFT_BOXES.map(box => {
+                const isDone = openedBoxes.has(box.id);
+                return `
+                <button type="button" onclick="openGiftBox(${box.id})"
+                    style="box-shadow: 0 8px 0 ${isDone ? '#15803d' : box.shadow}, 0 14px 22px rgba(0,0,0,0.16);"
+                    class="gift-box-card ${isDone ? 'bg-gradient-to-b from-emerald-400 to-green-600' : 'unopened bg-gradient-to-b ' + box.gradient} border-4 border-white p-3.5 sm:p-4 flex flex-col items-center justify-between text-white min-h-[155px] sm:min-h-[175px]">
+                    ${!isDone ? '<div class="ribbon-v"></div><div class="ribbon-h"></div>' : ''}
+                    <div class="relative z-10 w-full flex items-center justify-between">
+                        <span class="bg-white/95 text-slate-800 font-black text-xs sm:text-sm px-2.5 py-0.5 rounded-full shadow">
+                            Hộp ${box.id}
+                        </span>
+                        ${isDone
+                            ? '<span class="bg-yellow-300 text-emerald-950 font-black text-xs px-2.5 py-0.5 rounded-full shadow">Đã mở ✓</span>'
+                            : '<span class="text-lg drop-shadow">🎀</span>'}
+                    </div>
+
+                    <div class="relative z-10 my-1 text-4xl sm:text-5xl drop-shadow-md">
+                        ${isDone ? '🌟' : box.emoji}
+                    </div>
+
+                    <div class="relative z-10 bg-black/20 backdrop-blur-[2px] w-full rounded-xl px-2 py-1 text-center">
+                        <div class="font-black text-xs sm:text-sm leading-tight truncate">${box.shortLabel}</div>
+                    </div>
+                </button>`;
+            }).join('');
+        }
+
+        function openGiftBox(boxId) {
+            initAudio();
+            playOpenBoxSound();
+            launchConfetti(35);
+
+            currentBoxId = boxId;
+            const box = GIFT_BOXES.find(b => b.id === boxId);
+
+            document.getElementById('screen-hub').classList.add('hidden');
+            document.getElementById('screen-minigame').classList.remove('hidden');
+
+            document.getElementById('mg-box-badge').textContent = `🎁 Hộp Quà Số ${box.id}`;
+            document.getElementById('mg-title-tag').textContent = box.title;
+            document.getElementById('mg-instruction').textContent = box.instruction;
+
+            const fb = document.getElementById('mg-feedback');
+            fb.classList.add('hidden');
+
+            setMiniGameMood('happy');
+            currentSpeechPrompt = `Hộp quà số ${box.id}: ${box.title}. ${box.instruction}`;
+            speakText(currentSpeechPrompt);
+
+            const runners = {
+                1: initGame1_Magnifier,
+                2: initGame2_PicturesO,
+                3: initGame3_PhonicsO,
+                4: initGame4_PicturesOO,
+                5: initGame5_BalloonsOO,
+                6: initGame6_MatchPicturesOE,
+                7: initGame7_SpotlightOE,
+                8: initGame8_MatchWordToPicture,
+                9: initGame9_SentenceOrder,
+                10: initGame10_TracingBoard
+            };
+            if (runners[boxId]) runners[boxId]();
+        }
+
+        function repeatMiniGameSpeech() {
+            if (currentSpeechPrompt) speakText(currentSpeechPrompt);
+        }
+
+        function setMiniGameMood(mood) {
+            currentMood = mood;
+            const box = document.getElementById('mg-dora-box');
+            box.innerHTML = getDoraemonSVG(mood, false);
+            box.classList.remove('dora-idle', 'dora-happy');
+            void box.offsetWidth;
+            box.classList.add(mood === 'excited' ? 'dora-happy' : 'dora-idle');
+        }
+
+        function exitMiniGameToHub() {
+            cancelSpeech();
+            document.getElementById('screen-minigame').classList.add('hidden');
+            document.getElementById('screen-hub').classList.remove('hidden');
+            renderGiftBoxesGrid();
+            updateHubStats();
+        }
+
+        function completeCurrentGiftBox(customPraise) {
+            playSuccessSound();
+            launchConfetti(65);
+            setMiniGameMood('excited');
+
+            const isFirstTime = !openedBoxes.has(currentBoxId);
+            if (isFirstTime) {
+                openedBoxes.add(currentBoxId);
+                score += 10;
+                stars += 1;
+            }
+            updateHubStats();
+
+            const fb = document.getElementById('mg-feedback');
+            const praise = customPraise || `Hoan hô ${childName}! Bé đã mở khóa thành công Hộp Quà Số ${currentBoxId}!`;
+            fb.className = 'rounded-2xl p-4 text-center font-extrabold text-base sm:text-lg border-3 bg-emerald-50 border-emerald-400 text-emerald-950 pop-in block';
+            fb.innerHTML = `
+                <div class="mb-3">🎉 ${praise} <span class="text-emerald-600">${isFirstTime ? '(+10 điểm, +1 ⭐)' : '(Đã nhận sao)'}</span></div>
+                <button onclick="${openedBoxes.size === 10 ? 'showFinalVictory()' : 'exitMiniGameToHub()'}" class="btn-3d btn-green px-7 py-3 rounded-2xl font-black text-base sm:text-lg inline-flex items-center gap-2">
+                    <span>${openedBoxes.size === 10 ? '👑 XEM BẢNG VINH DANH' : '🎁 TIẾP TỤC MỞ HỘP QUÀ'}</span>
+                </button>
+            `;
+            speakText(praise);
+        }
+
+        function showMiniGameHint(msg) {
+            playGentleWrongSound();
+            setMiniGameMood('encourage');
+            const fb = document.getElementById('mg-feedback');
+            fb.className = 'rounded-2xl p-3 text-center font-extrabold text-sm sm:text-base border-3 bg-amber-50 border-amber-400 text-amber-900 pop-in block';
+            fb.innerHTML = `🐱💪 ${msg}`;
+            speakText(msg);
+        }
+
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        /* =====================================================================
+           7. CHI TIẾT 10 MINI-GAMES TƯƠNG TÁC (BÁM SÁT BÀI 16)
+           ===================================================================== */
+
+        // --- HỘP 1: KÍNH LÚP THẦN KỲ NHẬN BIẾT CHỮ O, Ô, Ơ ---
+        function initGame1_Magnifier() {
+            const targets = shuffle([
+                { char: 'O', clue: 'O tròn như quả trứng gà', prompt: 'Bé hãy soi kính lúp và tìm chữ o tròn như quả trứng gà!' },
+                { char: 'Ô', clue: 'Ô thì đội mũ trên đầu', prompt: 'Bé hãy tìm chữ ô có đội chiếc mũ xinh trên đầu!' },
+                { char: 'Ơ', clue: 'Ơ thì thêm râu bên cạnh', prompt: 'Bé hãy tìm chữ ơ có thêm chiếc râu ở bên phải!' }
+            ]);
+            let step = 0;
+
+            function renderStep() {
+                const t = targets[step];
+                const pool = shuffle(['O', 'Ô', 'Ơ', 'o', 'ô', 'ơ', 'A', 'C', 'Q']);
+                currentSpeechPrompt = t.prompt;
+                if (step > 0) speakText(t.prompt);
+
+                document.getElementById('mg-stage').innerHTML = `
+                    <div class="w-full flex flex-col items-center gap-4">
+                        <div class="flex items-center gap-2 bg-white border-2 border-rose-300 px-4 py-2 rounded-2xl shadow-sm">
+                            <span class="text-2xl">🔍</span>
+                            <span class="font-black text-rose-700 text-base sm:text-xl">Lượt ${step + 1}/3: Tìm chữ <span class="text-2xl sm:text-3xl text-blue-600 underline">${t.char}</span> (${t.clue})</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 sm:gap-4 w-full max-w-md">
+                            ${pool.map(ch => `
+                                <button type="button" onclick="checkGame1('${ch}', '${t.char}')"
+                                    class="btn-3d bg-white hover:bg-amber-50 border-4 border-sky-300 rounded-3xl py-4 sm:py-5 text-4xl sm:text-5xl font-black text-slate-800 shadow-md">
+                                    ${ch}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.checkGame1 = (picked, expected) => {
+                const isRight = picked.toUpperCase() === expected.toUpperCase();
+                // Phát âm chữ bé vừa bấm trước, sau đó mới xử lý kết quả
+                speakText(`chữ ${picked.toLowerCase()}`, () => {
+                    if (isRight) {
+                        playChime();
+                        step++;
+                        if (step < targets.length) {
+                            document.getElementById('mg-feedback').classList.add('hidden');
+                            renderStep();
+                        } else {
+                            completeCurrentGiftBox(`Xuất sắc ${childName} ơi! Bé đã phân biệt chuẩn xác cả 3 chữ o, ô và ơ!`);
+                        }
+                    } else {
+                        showMiniGameHint(`Chưa đúng rồi! Đây là chữ ${picked.toLowerCase()}. ${childName} hãy tìm chữ ${expected.toLowerCase()} nhé!`);
+                    }
+                });
+            };
+            renderStep();
+        }
+
+        // --- HỘP 2: GỌI TÊN HÌNH CHỨA ÂM O (thỏ, chó, cò, bò) ---
+        function initGame2_PicturesO() {
+            const items = shuffle([
+                { word: 'thỏ', svgKey: 'tho', label: 'con thỏ', speech: 'Bé hãy chạm vào hình con thỏ!' },
+                { word: 'chó', svgKey: 'cho', label: 'con chó', speech: 'Bé hãy chạm vào hình con chó!' },
+                { word: 'cò', svgKey: 'co', label: 'con cò', speech: 'Bé hãy chạm vào hình con cò!' },
+                { word: 'bò', svgKey: 'bo', label: 'con bò', speech: 'Bé hãy chạm vào hình con bò!' }
+            ]);
+            let idx = 0;
+
+            function highlightO(word) {
+                return word.replace(/([oòóỏõọ])/gi, '<span class="text-rose-600 underline">$1</span>');
+            }
+
+            function renderTurn() {
+                const target = items[idx];
+                currentSpeechPrompt = target.speech;
+                if (idx > 0) speakText(target.speech);
+
+                document.getElementById('mg-stage').innerHTML = `
+                    <div class="w-full flex flex-col items-center gap-4">
+                        <button type="button" onclick="speakText('${target.speech}')" class="btn-3d btn-blue px-5 py-2.5 rounded-2xl font-black text-base sm:text-xl flex items-center gap-2">
+                            <span>🔊</span>
+                            <span>Tìm hình (${idx + 1}/4): "${target.label}"</span>
+                        </button>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5 w-full">
+                            ${items.map(it => `
+                                <div class="flex flex-col items-center gap-1.5">
+                                    <button type="button" onclick="checkGame2('${it.word}', '${target.word}', '${it.label}')"
+                                        class="btn-3d w-full bg-white border-4 border-amber-300 rounded-3xl p-3 flex flex-col items-center gap-1.5 shadow-md hover:border-orange-500">
+                                        ${getPictureSVG(it.svgKey)}
+                                        <span class="text-2xl sm:text-3xl font-black text-slate-800">${highlightO(it.word)}</span>
+                                    </button>
+                                    <button type="button" onclick="speakText('${it.label}')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 px-2.5 py-0.5 rounded-full text-xs font-extrabold">
+                                        🔊 Nghe tên
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.checkGame2 = (picked, expected, pickedLabel) => {
+                speakText(pickedLabel, () => {
+                    if (picked === expected) {
+                        playChime();
+                        idx++;
+                        if (idx < items.length) {
+                            document.getElementById('mg-feedback').classList.add('hidden');
+                            renderTurn();
+                        } else {
+                            completeCurrentGiftBox(`Giỏi quá ${childName}! Bé đã gọi tên đúng tất cả các hình chứa âm o: thỏ, chó, cò, bò!`);
+                        }
+                    } else {
+                        showMiniGameHint(`Đó là hình ${pickedLabel} rồi! ${childName} hãy tìm hình con ${expected} nhé!`);
+                    }
+                });
+            };
+            renderTurn();
+        }
+
+        // --- HỘP 3: BÉ TẬP ĐỌC GHÉP VẦN M - O - MO (4 thanh điệu: mò, mó, mỏ, mọ) ---
+        function initGame3_PhonicsO() {
+            const syllables = [
+                { text: 'mo', desc: 'thanh ngang' },
+                { text: 'mò', desc: 'dấu huyền' },
+                { text: 'mó', desc: 'dấu sắc' },
+                { text: 'mỏ', desc: 'dấu hỏi' },
+                { text: 'mõ', desc: 'dấu ngã' },
+                { text: 'mọ', desc: 'dấu nặng' }
+            ];
+            // Chọn đúng 4 tiếng có thanh điệu theo yêu cầu: mò, mó, mỏ, mọ
+            const quizList = shuffle([
+                { text: 'mò', desc: 'dấu huyền' },
+                { text: 'mó', desc: 'dấu sắc' },
+                { text: 'mỏ', desc: 'dấu hỏi' },
+                { text: 'mọ', desc: 'dấu nặng' }
+            ]);
+            let qIdx = 0;
+
+            function renderQuiz() {
+                const target = quizList[qIdx];
+                currentSpeechPrompt = `Đánh vần: mờ, o, mo. Bé hãy chọn tiếng: ${target.text}, mang ${target.desc}!`;
+                if (qIdx > 0) speakText(`Bé hãy chọn tiếng: ${target.text}, mang ${target.desc}!`);
+
+                document.getElementById('mg-stage').innerHTML = `
+                    <div class="w-full flex flex-col items-center gap-4">
+                        <div class="flex items-center gap-2 bg-white border-3 border-sky-300 rounded-2xl px-4 py-2 shadow-sm">
+                            <span class="bg-rose-500 text-white font-black text-xl sm:text-2xl px-3.5 py-1 rounded-xl">m</span>
+                            <span class="font-black text-slate-400">+</span>
+                            <span class="bg-amber-400 text-slate-900 font-black text-xl sm:text-2xl px-3.5 py-1 rounded-xl">o</span>
+                            <span class="font-black text-slate-400">=</span>
+                            <button type="button" onclick="speakText('mờ, o, mo')" class="btn-3d bg-sky-500 text-white font-black text-xl sm:text-2xl px-4 py-1 rounded-xl shadow">mo 🔊</button>
+                        </div>
+
+                        <button type="button" onclick="speakText('Bé hãy chọn tiếng: ${target.text}, mang ${target.desc}')" class="btn-3d btn-pink px-5 py-2 rounded-2xl font-black text-base sm:text-lg flex items-center gap-2">
+                            <span>🔊</span>
+                            <span>Lượt ${qIdx + 1}/4: Tìm tiếng "${target.text}" (${target.desc})</span>
+                        </button>
+
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3 w-full">
+                            ${syllables.map(s => `
+                                <button type="button" onclick="checkGame3('${s.text}', '${target.text}')"
+                                    class="btn-3d bg-white border-3 border-amber-400 rounded-2xl py-3.5 px-2 flex flex-col items-center shadow hover:bg-amber-50">
+                                    <span class="text-2xl sm:text-3xl font-black text-slate-800">${s.text}</span>
+                                    <span class="text-[11px] font-bold text-slate-500 mt-1">${s.desc}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.checkGame3 = (picked, expected) => {
+                speakText(picked, () => {
+                    if (picked === expected) {
+                        playChime();
+                        qIdx++;
+                        if (qIdx < quizList.length) {
+                            document.getElementById('mg-feedback').classList.add('hidden');
+                            renderQuiz();
+                        } else {
+                            completeCurrentGiftBox(`Tuyệt vời ${childName}! Bé đọc ghép vần mờ o mo chuẩn không cần chỉnh!`);
+                        }
+                    } else {
+                        showMiniGameHint(`Tiếng bé vừa chọn là "${picked}". Hãy nghe lại và tìm tiếng "${expected}" nhé!`);
+                    }
+                });
+            };
+            renderQuiz();
+        }
+
+        // --- HỘP 4: GỌI TÊN HÌNH CHỨA ÂM Ô (cô, ô tô, cái ô, cái xô) ---
+        function initGame4_PicturesOO() {
+            const cards = shuffle([
+                { id: 'co', svgKey: 'co_giao', word: 'cô giáo', short: 'cô' },
+                { id: 'oto', svgKey: 'oto', word: 'ô tô', short: 'ô tô' },
+                { id: 'caio', svgKey: 'cai_o', word: 'cái ô', short: 'cái ô' },
+                { id: 'caixo', svgKey: 'cai_xo', word: 'cái xô', short: 'cái xô' }
+            ]);
+            let step = 0;
+
+            function render() {
+                const cur = cards[step];
+                const choices = shuffle(cards);
+                currentSpeechPrompt = `Hình này gọi là gì nhỉ? Bé hãy chọn từ đúng cho hình ${cur.word}!`;
+                if (step > 0) speakText(`Hình tiếp theo gọi là gì nhỉ?`);
+
+                document.getElementById('mg-stage').innerHTML = `
+                    <div class="w-full flex flex-col items-center gap-4">
+                        <div class="bg-white border-4 border-blue-400 rounded-3xl px-8 py-3.5 shadow-md flex flex-col items-center">
+                            <span class="text-xs font-extrabold text-blue-600 mb-1">Hình ${step + 1}/4 (Chạm tranh để nghe)</span>
+                            <button type="button" onclick="speakText('${cur.word}')" class="hover:scale-105 transition cursor-pointer" title="Nghe đọc từ">
+                                ${getPictureSVG(cur.svgKey)}
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full">
+                            ${choices.map(ch => `
+                                <button type="button" onclick="checkGame4('${ch.id}', '${cur.id}', '${ch.short}')"
+                                    class="btn-3d bg-white border-3 border-sky-400 rounded-2xl py-3.5 px-3 text-xl sm:text-2xl font-black text-blue-900 hover:bg-sky-50 shadow">
+                                    ${ch.short}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.checkGame4 = (picked, expected, label) => {
+                speakText(label, () => {
+                    if (picked === expected) {
+                        playChime();
+                        step++;
+                        if (step < cards.length) {
+                            document.getElementById('mg-feedback').classList.add('hidden');
+                            render();
+                        } else {
+                            completeCurrentGiftBox(`Hoan hô ${childName}! Bé đã gọi tên chính xác: cô, ô tô, cái ô, cái xô!`);
+                        }
+                    } else {
+                        showMiniGameHint(`Từ "${label}" chưa khớp với hình trên rồi! ${childName} nhìn kỹ hình và chọn lại nhé!`);
+                    }
+                });
+            };
+            render();
+        }
+
+        // --- HỘP 5: BẮT BONG BÓNG GHÉP VẦN R - Ô - RÔ (rồ, rố, rổ, rộ) ---
+        function initGame5_BalloonsOO() {
+            const list = [
+                { text: 'rô', tone: 'thanh ngang' },
+                { text: 'rồ', tone: 'dấu huyền' },
+                { text: 'rố', tone: 'dấu sắc' },
+                { text: 'rổ', tone: 'dấu hỏi' },
+                { text: 'rỗ', tone: 'dấu ngã' },
+                { text: 'rộ', tone: 'dấu nặng' }
+            ];
+            const colors = ['from-rose-400 to-red-500', 'from-sky-400 to-blue-600', 'from-amber-400 to-orange-500', 'from-emerald-400 to-green-600', 'from-purple-400 to-indigo-600', 'from-pink-400 to-rose-600'];
+            const queue = shuffle([
+                { text: 'rồ', tone: 'dấu huyền' },
+                { text: 'rố', tone: 'dấu sắc' },
+                { text: 'rổ', tone: 'dấu hỏi' },
+                { text: 'rộ', tone: 'dấu nặng' }
+            ]);
+            let qIndex = 0;
+
+            function renderBalloons() {
+                const target = queue[qIndex];
+                currentSpeechPrompt = `Đánh vần: rờ, ô, rô. Bé hãy làm nổ quả bong bóng chứa tiếng: ${target.text}, có ${target.tone}!`;
+                if (qIndex > 0) speakText(`Chạm vào bong bóng chứa tiếng: ${target.text}, có ${target.tone}!`);
+
+                document.getElementById('mg-stage').innerHTML = `
+                    <div class="w-full flex flex-col items-center gap-4">
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            <button type="button" onclick="speakText('rờ, ô, rô')" class="btn-3d bg-white border-2 border-teal-400 text-teal-900 font-black px-3.5 py-1.5 rounded-2xl text-sm sm:text-base">
+                                r + ô = rô 🔊
+                            </button>
+                            <button type="button" onclick="speakText('Chạm vào bong bóng chứa tiếng: ${target.text}')" class="btn-3d btn-blue px-4 py-1.5 rounded-2xl font-black text-sm sm:text-lg flex items-center gap-1.5">
+                                <span>🔊</span>
+                                <span>Bắt bong bóng (${qIndex + 1}/4): "${target.text}" (${target.tone})</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-4 w-full py-2">
+                            ${list.map((b, i) => `
+                                <button type="button" onclick="popBalloon('${b.text}', '${target.text}')"
+                                    class="balloon-item btn-3d bg-gradient-to-b ${colors[i]} border-4 border-white rounded-full aspect-square flex flex-col items-center justify-center text-white shadow-lg">
+                                    <span class="text-2xl sm:text-3xl font-black drop-shadow">${b.text}</span>
+                                    <span class="text-[10px] font-bold opacity-90">${b.tone}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.popBalloon = (picked, expected) => {
+                speakText(picked, () => {
+                    if (picked === expected) {
+                        playChime();
+                        qIndex++;
+                        if (qIndex < queue.length) {
+                            document.getElementById('mg-feedback').classList.add('hidden');
+                            renderBalloons();
+                        } else {
+                            completeCurrentGiftBox(`Bùm! ${childName} đã bắt trúng tất cả bong bóng ghép vần rờ ô rô rồi!`);
+                        }
+                    } else {
+                        showMiniGameHint(`Quả bong bóng đó ghi tiếng "${picked}". Bé tìm quả bong bóng ghi "${expected}" nhé!`);
+                    }
+                });
+            };
+            renderBalloons();
+        }
+
+        // --- HỘP 6: GHÉP CẶP HÌNH VÀ TIẾNG CHỨA ÂM Ơ (cờ, bơ, vở, nơ) ---
+        function initGame6_MatchPicturesOE() {
+            const pairs = [
+                { id: 'co', svgKey: 'la_co', word: 'cờ', full: 'lá cờ' },
+                { id: 'bo', svgKey: 'qua_bo', word: 'bơ', full: 'quả bơ' },
+                { id: 'vo', svgKey: 'quyen_vo', word: 'vở', full: 'quyển vở' },
+                { id: 'no', svgKey: 'cai_no', word: 'nơ', full: 'cái nơ' }
+            ];
+            const shuffledPics = shuffle(pairs);
+            const shuffledWords = shuffle(pairs);
+            let selectedPic = null;
+            let matchedIds = new Set();
+
+            function renderMatchBoard() {
+                document.getElementById('mg-stage').innerHTML = `
+                    <div class="w-full flex flex-col gap-3">
+                        <div class="text-center text-xs sm:text-sm font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-300 rounded-full py-1 px-4 mx-auto">
+                            Bước 1: Chạm vào 1 Hình ảnh ở hàng trên ➔ Bước 2: Chạm vào Tiếng gọi tên ở hàng dưới (Đã ghép: ${matchedIds.size}/4)
+                        </div>
+                        <div class="grid grid-cols-4 gap-2.5 sm:gap-4">
+                            ${shuffledPics.map(p => {
+                                const done = matchedIds.has(p.id);
+                                const active = selectedPic === p.id;
+                                return `
+                                <button type="button" ${done ? 'disabled' : ''} onclick="selectPic6('${p.id}', '${p.full}')"
+                                    class="btn-3d rounded-3xl p-2 sm:p-3 flex flex-col items-center justify-center border-4 ${done ? 'bg-emerald-100 border-emerald-500 opacity-75' : active ? 'bg-amber-100 border-orange-500 scale-105 shadow-lg' : 'bg-white border-sky-300 shadow'}">
+                                    ${getPictureSVG(p.svgKey)}
+                                    <span class="text-xs font-extrabold text-slate-600 mt-1">${done ? '✓ Đã nối' : 'Chạm nghe'}</span>
+                                </button>`;
+                            }).join('')}
+                        </div>
+                        <div class="grid grid-cols-4 gap-2.5 sm:gap-4 mt-1">
+                            ${shuffledWords.map(w => {
+                                const done = matchedIds.has(w.id);
+                                return `
+                                <button type="button" ${done ? 'disabled' : ''} onclick="selectWord6('${w.id}', '${w.word}')"
+                                    class="btn-3d rounded-2xl py-3.5 sm:py-4 text-2xl sm:text-3xl font-black border-4 ${done ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-white text-emerald-900 border-emerald-400 hover:bg-emerald-50 shadow'}">
+                                    ${w.word}
+                                </button>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.selectPic6 = (id, fullWord) => {
+                if (matchedIds.has(id)) return;
+                selectedPic = id;
+                playChime();
+                speakText(fullWord);
+                document.getElementById('mg-feedback').classList.add('hidden');
+                renderMatchBoard();
+            };
+
+            window.selectWord6 = (id, word) => {
+                if (matchedIds.has(id)) return;
+                speakText(word, () => {
+                    if (!selectedPic) {
+                        showMiniGameHint(`${childName} hãy chạm chọn một Hình ảnh ở hàng trên trước nhé!`);
+                        return;
+                    }
+                    if (selectedPic === id) {
+                        matchedIds.add(id);
+                        selectedPic = null;
+                        playChime();
+                        renderMatchBoard();
+                        if (matchedIds.size === 4) {
+                            completeCurrentGiftBox(`Xuất sắc ${childName}! Bé đã ghép đúng cả 4 hình chứa âm ơ: cờ, bơ, vở, nơ!`);
+                        }
+                    } else {
+                        selectedPic = null;
+                        renderMatchBoard();
+                        showMiniGameHint(`Tiếng "${word}" chưa khớp với hình vừa chọn rồi. ${childName} thử ghép lại nhé!`);
+                    }
+                });
+            };
+            renderMatchBoard();
+        }
+
+        // --- HỘP 7: THẺ TỪ PHÁT SÁNG GHÉP VẦN N - Ơ - NƠ (nờ, nớ, nở, nợ) ---
+        function initGame7_SpotlightOE() {
+            const allCards = [
+                { text: 'nơ', tone: 'thanh ngang' },
+                { text: 'nờ', tone: 'dấu huyền' },
+                { text: 'nớ', tone: 'dấu sắc' },
+                { text: 'nở', tone: 'dấu hỏi' },
+                { text: 'nỡ', tone: 'dấu ngã' },
+                { text: 'nợ', tone: 'dấu nặng' }
+            ];
+            const rounds = shuffle([
+                { text: 'nờ', tone: 'dấu huyền' },
+                { text: 'nớ', tone: 'dấu sắc' },
+                { text: 'nở', tone: 'dấu hỏi' },
+                { text: 'nợ', tone: 'dấu nặng' }
+            ]);
+            let rIdx = 0;
+
+            function renderSpotlight() {
+                const target = rounds[rIdx];
+                currentSpeechPrompt = `Đánh vần: nờ, ơ, nơ. Bé hãy chọn thẻ từ: ${target.text}, mang ${target.tone}!`;
+                if (rIdx > 0) speakText(`Chọn thẻ từ: ${target.text}, mang ${target.tone}!`);
+
+                document.getElementById('mg-stage').innerHTML = `
+                    <div class="w-full flex flex-col items-center gap-4">
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            <button type="button" onclick="speakText('nờ, ơ, nơ')" class="btn-3d bg-white border-2 border-lime-500 text-lime-900 font-black px-3.5 py-1.5 rounded-2xl text-sm sm:text-base">
+                                n + ơ = nơ 🔊
+                            </button>
+                            <button type="button" onclick="speakText('Chọn thẻ từ: ${target.text}')" class="btn-3d btn-green px-4 py-1.5 rounded-2xl font-black text-sm sm:text-lg flex items-center gap-1.5">
+                                <span>🔊</span>
+                                <span>Thẻ (${rIdx + 1}/4): Tìm tiếng "${target.text}" (${target.tone})</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 w-full">
+                            ${allCards.map(c => `
+                                <button type="button" onclick="pickCard7('${c.text}', '${target.text}')"
+                                    class="btn-3d bg-white border-4 border-lime-400 rounded-2xl py-4 px-2 flex flex-col items-center shadow hover:bg-lime-50">
+                                    <span class="text-2xl sm:text-3xl font-black text-slate-800">${c.text}</span>
+                                    <span class="text-[11px] font-bold text-slate-500 mt-1">${c.tone}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.pickCard7 = (picked, expected) => {
+                speakText(picked, () => {
+                    if (picked === expected) {
+                        playChime();
+                        rIdx++;
+                        if (rIdx < rounds.length) {
+                            document.getElementById('mg-feedback').classList.add('hidden');
+                            renderSpotlight();
+                        } else {
+                            completeCurrentGiftBox(`Tuyệt vời ${childName}! Bé đọc ghép vần nờ ơ nơ thật trôi chảy!`);
+                        }
+                    } else {
+                        showMiniGameHint(`Thẻ từ đó là "${picked}". ${childName} lắng nghe và chọn thẻ "${expected}" nhé!`);
+                    }
+                });
+            };
+            renderSpotlight();
+        }
+
+        // --- HỘP 8: BÉ GHÉP TỪ ĐÚNG VỚI TRANH MINH HỌA (vỏ sò, ô tô, rổ mơ, nơ to) ---
+        function initGame8_MatchWordToPicture() {
+            const items = shuffle([
+                {
+                    id: 'voso',
+                    text: 'vỏ sò',
+                    distractors: ['ô tô', 'nơ to']
+                },
+                {
+                    id: 'oto',
+                    text: 'ô tô',
+                    distractors: ['vỏ sò', 'rổ mơ']
+                },
+                {
+                    id: 'romo',
+                    text: 'rổ mơ',
+                    distractors: ['nơ to', 'vỏ sò']
+                },
+                {
+                    id: 'cai_no',
+                    text: 'nơ to',
+                    distractors: ['rổ mơ', 'ô tô']
+                }
+            ]);
+
+            const wordStyles = {
+                'vỏ sò': 'v<span class="text-rose-600 underline">ỏ</span> s<span class="text-rose-600 underline">ò</span>',
+                'ô tô': '<span class="text-blue-600 underline">ô</span> t<span class="text-blue-600 underline">ô</span>',
+                'rổ mơ': 'r<span class="text-blue-600 underline">ổ</span> m<span class="text-emerald-600 underline">ơ</span>',
+                'nơ to': 'n<span class="text-emerald-600 underline">ơ</span> t<span class="text-rose-600 underline">o</span>'
+            };
+
+            let step = 0;
+
+            function renderTurn() {
+                const cur = items[step];
+                const choices = shuffle([cur.text, ...cur.distractors]);
+                currentSpeechPrompt = `Tranh ${step + 1}: Bé hãy nhìn hình minh họa và chọn đúng thẻ từ "${cur.text}" nhé!`;
+                if (step > 0) speakText(`Tranh tiếp theo vẽ gì nhỉ? Bé hãy chọn đúng thẻ từ nhé!`);
+
+                document.getElementById('mg-stage').innerHTML = `
+                    <div class="w-full flex flex-col items-center gap-4">
+                        <div class="bg-white border-4 border-purple-400 rounded-3xl px-6 py-3 shadow-md flex flex-col items-center">
+                            <span class="bg-purple-100 text-purple-800 text-xs font-black px-3 py-0.5 rounded-full mb-1">
+                                Tranh minh họa ${step + 1}/4
+                            </span>
+                            ${getPictureSVG(cur.id)}
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 w-full max-w-2xl">
+                            ${choices.map(word => `
+                                <div class="flex flex-col items-center gap-1.5">
+                                    <button type="button" onclick="pickWord8('${word}', '${cur.text}')"
+                                        class="btn-3d w-full bg-white hover:bg-purple-50 border-4 border-purple-400 rounded-3xl py-3.5 px-4 text-2xl sm:text-3xl font-black text-slate-800 shadow-md">
+                                        ${wordStyles[word] || word}
+                                    </button>
+                                    <button type="button" onclick="speakText('${word}')"
+                                        class="bg-sky-100 hover:bg-sky-200 text-sky-800 border border-sky-300 px-3 py-1 rounded-full font-extrabold text-xs flex items-center gap-1 transition">
+                                        <span>🔊</span>
+                                        <span>Nghe thẻ từ</span>
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.pickWord8 = (picked, expected) => {
+                speakText(picked, () => {
+                    if (picked === expected) {
+                        playChime();
+                        step++;
+                        if (step < items.length) {
+                            document.getElementById('mg-feedback').classList.add('hidden');
+                            renderTurn();
+                        } else {
+                            completeCurrentGiftBox(`Tuyệt vời ${childName} ơi! Bé đã ghép đúng cả 4 tranh minh họa: vỏ sò, ô tô, rổ mơ và nơ to!`);
+                        }
+                    } else {
+                        showMiniGameHint(`Thẻ từ bé vừa chọn là "${picked}". ${childName} hãy nhìn kỹ tranh minh họa và bấm loa nghe lại để tìm thẻ "${expected}" nhé!`);
+                    }
+                });
+            };
+
+            renderTurn();
+        }
+
+        // --- HỘP 9: ĐỌC & XẾP CÂU ỨNG DỤNG ("Ồ, tổ tò vò ở tủ. Tí sợ tò vò.") ---
+        function initGame9_SentenceOrder() {
+            const targetWords = ['Ồ,', 'tổ', 'tò', 'vò', 'ở', 'tủ.', 'Tí', 'sợ', 'tò', 'vò.'];
+            const wordBank = shuffle(targetWords.map((w, idx) => ({ id: idx, word: w })));
+            let placed = [];
+
+            function renderSentenceGame() {
+                const slotsHTML = targetWords.map((_, i) => {
+                    const item = placed[i];
+                    return item
+                        ? `<button type="button" onclick="removeWord9(${i})" class="btn-3d bg-emerald-500 text-white border-2 border-white font-black text-base sm:text-xl px-3 py-1.5 rounded-xl shadow">${item.word}</button>`
+                        : `<span class="inline-block min-w-[46px] h-9 sm:h-10 border-b-3 border-dashed border-pink-400 bg-pink-50/70 rounded-lg"></span>`;
+                }).join(' ');
+
+                const placedIds = new Set(placed.map(p => p.id));
+                const bankHTML = wordBank.map(item => {
+                    const used = placedIds.has(item.id);
+                    return `
+                        <button type="button" ${used ? 'disabled' : ''} onclick="pickWord9(${item.id})"
+                            class="btn-3d rounded-2xl px-3.5 py-2 font-black text-lg sm:text-2xl border-3 ${used ? 'bg-slate-100 border-slate-200 text-slate-300' : 'bg-white border-pink-400 text-slate-800 hover:bg-pink-50 shadow'}">
+                            ${item.word}
+                        </button>
+                    `;
+                }).join('');
+
+                document.getElementById('mg-stage').innerHTML = `
+                    <div class="w-full flex flex-col items-center gap-4">
+                        <div class="flex flex-col sm:flex-row items-center gap-3 bg-white border-3 border-amber-300 rounded-3xl p-3.5 shadow-sm w-full">
+                            <div class="text-5xl">🐝🏠</div>
+                            <div class="flex-1 text-center sm:text-left">
+                                <div class="text-base sm:text-xl font-black text-slate-800">
+                                    "Ồ, tổ tò vò ở tủ. Tí sợ tò vò."
+                                </div>
+                                <button type="button" onclick="speakText('Ồ, tổ tò vò ở tủ. Tí sợ tò vò.')" class="mt-1.5 btn-3d btn-blue px-3.5 py-1 rounded-full font-extrabold text-xs sm:text-sm inline-flex items-center gap-1">
+                                    <span>🔊</span>
+                                    <span>Nghe đọc mẫu câu</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="w-full bg-white border-3 border-pink-300 rounded-2xl p-3 min-h-[64px] flex flex-wrap items-center justify-center gap-2">
+                            ${slotsHTML}
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+                            ${bankHTML}
+                        </div>
+                    </div>
+                `;
+            }
+
+            window.pickWord9 = (id) => {
+                const nextExpected = targetWords[placed.length];
+                const chosenObj = wordBank.find(w => w.id === id);
+                if (!chosenObj) return;
+
+                speakText(chosenObj.word, () => {
+                    if (chosenObj.word === nextExpected) {
+                        placed.push(chosenObj);
+                        document.getElementById('mg-feedback').classList.add('hidden');
+                        renderSentenceGame();
+
+                        if (placed.length === targetWords.length) {
+                            completeCurrentGiftBox(`Hoan hô ${childName}! Bé đã ghép và đọc hoàn chỉnh câu: Ồ, tổ tò vò ở tủ. Tí sợ tò vò.`);
+                        }
+                    } else {
+                        showMiniGameHint(`Tiếng tiếp theo trong câu là "${nextExpected}". ${childName} tìm thẻ "${nextExpected}" nhé!`);
+                    }
+                });
+            };
+
+            window.removeWord9 = (index) => {
+                placed = placed.slice(0, index);
+                renderSentenceGame();
+            };
+
+            renderSentenceGame();
+        }
+
+        // --- HỘP 10: BẢNG TẬP TÔ CHỮ O, Ô, Ơ CẢM ỨNG ---
+        function initGame10_TracingBoard() {
+            const letters = ['o', 'ô', 'ơ'];
+            let letterIdx = 0;
+            let isDrawing = false;
+            let strokeDistance = 0;
+
+            function renderTracingStage() {
+                const currentChar = letters[letterIdx];
+                strokeDistance = 0;
+                currentSpeechPrompt = `Bé hãy dùng ngón tay hoặc chuột tô theo đường nét đứt của chữ ${currentChar} nhé!`;
+                if (letterIdx > 0) speakText(currentSpeechPrompt);
+
+                document.getElementById('mg-stage').innerHTML = `
+                    <div class="w-full flex flex-col items-center gap-3">
+                        <div class="flex items-center gap-2">
+                            ${letters.map((l, i) => `
+                                <span class="px-3.5 py-1 rounded-full font-black text-sm sm:text-base border-2 ${i === letterIdx ? 'bg-rose-500 text-white border-rose-600 shadow' : i < letterIdx ? 'bg-emerald-100 text-emerald-800 border-emerald-400' : 'bg-white text-slate-400 border-slate-200'}">
+                                    Chữ ${l} ${i < letterIdx ? '✓' : ''}
+                                </span>
+                            `).join('')}
+                        </div>
+
+                        <div class="relative bg-white border-4 border-sky-400 rounded-3xl shadow-inner overflow-hidden">
+                            <canvas id="tracing-canvas" width="300" height="240" class="block"></canvas>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <button type="button" onclick="clearTracingCanvas()" class="btn-3d btn-gray px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm">
+                                🧹 Tô lại nét
+                            </button>
+                            <button type="button" onclick="finishCurrentLetterTrace()" class="btn-3d btn-green px-5 py-2 rounded-2xl font-black text-sm sm:text-base">
+                                ✅ Hoàn thành chữ "${currentChar}"
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                setupTracingCanvas(currentChar);
+            }
+
+            function drawGuideLetter(ctx, ch) {
+                ctx.clearRect(0, 0, 300, 240);
+                // Dòng kẻ ô ly mờ chuẩn vở tập viết
+                ctx.strokeStyle = '#e0f2fe';
+                ctx.lineWidth = 1.5;
+                for (let y = 30; y <= 210; y += 30) {
+                    ctx.beginPath();
+                    ctx.moveTo(20, y);
+                    ctx.lineTo(280, y);
+                    ctx.stroke();
+                }
+
+                // Vẽ chữ nét đứt hướng dẫn
+                ctx.save();
+                ctx.font = '900 155px Nunito, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.setLineDash([8, 7]);
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = '#94a3b8';
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillText(ch, 150, 132);
+                ctx.strokeText(ch, 150, 132);
+                ctx.restore();
+
+                // Chấm tròn đỏ đánh dấu điểm đặt bút trên đỉnh nét tròn
+                ctx.save();
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.arc(150, 82, 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function setupTracingCanvas(ch) {
+                const canvas = document.getElementById('tracing-canvas');
+                const ctx = canvas.getContext('2d');
+                drawGuideLetter(ctx, ch);
+
+                let lastX = 0, lastY = 0;
+
+                function getPos(e) {
+                    const rect = canvas.getBoundingClientRect();
+                    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                    return {
+                        x: (clientX - rect.left) * (canvas.width / rect.width),
+                        y: (clientY - rect.top) * (canvas.height / rect.height)
+                    };
+                }
+
+                function startDraw(e) {
+                    e.preventDefault();
+                    isDrawing = true;
+                    const pos = getPos(e);
+                    lastX = pos.x;
+                    lastY = pos.y;
+                }
+
+                function moveDraw(e) {
+                    if (!isDrawing) return;
+                    e.preventDefault();
+                    const pos = getPos(e);
+                    const dist = Math.hypot(pos.x - lastX, pos.y - lastY);
+                    strokeDistance += dist;
+
+                    ctx.save();
+                    ctx.strokeStyle = '#f43f5e';
+                    ctx.lineWidth = 12;
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(lastX, lastY);
+                    ctx.lineTo(pos.x, pos.y);
+                    ctx.stroke();
+                    ctx.restore();
+
+                    lastX = pos.x;
+                    lastY = pos.y;
+                }
+
+                function endDraw() {
+                    isDrawing = false;
+                }
+
+                canvas.addEventListener('mousedown', startDraw);
+                canvas.addEventListener('mousemove', moveDraw);
+                window.addEventListener('mouseup', endDraw);
+
+                canvas.addEventListener('touchstart', startDraw, { passive: false });
+                canvas.addEventListener('touchmove', moveDraw, { passive: false });
+                canvas.addEventListener('touchend', endDraw);
+
+                window.clearTracingCanvas = () => {
+                    strokeDistance = 0;
+                    drawGuideLetter(ctx, ch);
+                };
+            }
+
+            window.finishCurrentLetterTrace = () => {
+                if (strokeDistance < 80) {
+                    showMiniGameHint(`Bé hãy tô theo đường nét đứt của chữ ${letters[letterIdx]} trên bảng trước nhé!`);
+                    return;
+                }
+                playChime();
+                letterIdx++;
+                if (letterIdx < letters.length) {
+                    document.getElementById('mg-feedback').classList.add('hidden');
+                    renderTracingStage();
+                } else {
+                    completeCurrentGiftBox(`Khéo tay quá ${childName} ơi! Bé đã tô đẹp cả ba chữ o, ô và ơ!`);
+                }
+            };
+
+            renderTracingStage();
+        }
+
+        /* =====================================================================
+           8. MÀN HÌNH VINH DANH TỔNG KẾT & PHÁO HOA RỰC RỠ
+           ===================================================================== */
+        function showFinalVictory() {
+            document.getElementById('screen-minigame').classList.add('hidden');
+            document.getElementById('screen-hub').classList.add('hidden');
+            document.getElementById('screen-victory').classList.remove('hidden');
+
+            document.getElementById('vic-title').textContent = `Chúc mừng bé ${childName} đã mở hết 10 Hộp Quà Bí Mật!`;
+            document.getElementById('vic-score').textContent = `${score} / 100`;
+            document.getElementById('vic-stars').textContent = `${stars} ⭐`;
+            document.getElementById('vic-boxes').textContent = `${openedBoxes.size} / 10`;
+            document.getElementById('vic-dora-msg').textContent = `"Hoan hô ${childName}! Bé đạt ${score} điểm và ${stars} ngôi sao, xứng đáng nhận danh hiệu Siêu Sao Chữ Cái O – Ô – Ơ!"`;
+
+            playSuccessSound();
+            launchConfetti(140);
+            speakText(`Chúc mừng bé ${childName} đã mở hết 10 hộp quà bí mật và nhận huy hiệu Siêu Sao Chữ Cái o, ô, ơ!`);
+        }
+
+        function backToHubFromVictory() {
+            document.getElementById('screen-victory').classList.add('hidden');
+            document.getElementById('screen-hub').classList.remove('hidden');
+            renderGiftBoxesGrid();
+            updateHubStats();
+        }
+
+        function resetAllGame() {
+            openedBoxes.clear();
+            score = 0;
+            stars = 0;
+            document.getElementById('screen-victory').classList.add('hidden');
+            document.getElementById('screen-hub').classList.remove('hidden');
+            renderGiftBoxesGrid();
+            updateHubStats();
+            speakHubPrompt();
+        }
+
+        /* =====================================================================
+           9. HIỆU ỨNG PHÁO GIẤY & PHÁO HOA KHI MỞ HỘP QUÀ
+           ===================================================================== */
+        let confettiPieces = [];
+        let confettiAnim = null;
+
+        function launchConfetti(count = 60) {
+            const canvas = document.getElementById('confetti-canvas');
+            canvas.classList.remove('hidden');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#f43f5e', '#3b82f6', '#eab308', '#10b981', '#a855f7', '#f97316'];
+            for (let i = 0; i < count; i++) {
+                confettiPieces.push({
+                    x: canvas.width * 0.5 + (Math.random() - 0.5) * 260,
+                    y: canvas.height * 0.45,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: -6 - Math.random() * 10,
+                    size: 6 + Math.random() * 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 12,
+                    alpha: 1
+                });
+            }
+
+            if (!confettiAnim) {
+                function animateConfetti() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    for (let i = confettiPieces.length - 1; i >= 0; i--) {
+                        const p = confettiPieces[i];
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.35;
+                        p.rot += p.vRot;
+                        p.alpha -= 0.012;
+
+                        if (p.alpha <= 0 || p.y > canvas.height + 20) {
+                            confettiPieces.splice(i, 1);
+                            continue;
+                        }
+
+                        ctx.save();
+                        ctx.globalAlpha = p.alpha;
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rot * Math.PI) / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                        ctx.restore();
+                    }
+
+                    if (confettiPieces.length > 0) {
+                        confettiAnim = requestAnimationFrame(animateConfetti);
+                    } else {
+                        confettiAnim = null;
+                        canvas.classList.add('hidden');
+                    }
+                }
+                animateConfetti();
+            }
+        }
+    </script>
+</body>
+</html>
